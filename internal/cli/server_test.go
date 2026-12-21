@@ -1028,29 +1028,34 @@ func (e *env) withUnit() *unit {
 	script := `#!/bin/sh
 pidfile='` + u.pidFile + `'
 stop() {
+	loop=$(cat "$pidfile.loop" 2>/dev/null)
 	rm -f "$pidfile.on"
-	[ -f "$pidfile" ] || return 0
-	pid=$(cat "$pidfile")
-	rm -f "$pidfile"
-	kill "$pid" 2>/dev/null
-	i=0
-	while kill -0 "$pid" 2>/dev/null && [ $i -lt 200 ]; do sleep 0.05; i=$((i+1)); done
+	# the server that the loop runs, also one it starts just now: the loop ends
+	# once its server has, as nothing tells it to start another
+	killed= i=0
+	while [ -n "$loop" ] && kill -0 "$loop" 2>/dev/null && [ $i -lt 400 ]; do
+		pid=$(cat "$pidfile" 2>/dev/null)
+		if [ -n "$pid" ] && [ "$pid" != "$killed" ]; then kill "$pid" 2>/dev/null; killed=$pid; fi
+		sleep 0.05; i=$((i+1))
+	done
+	rm -f "$pidfile" "$pidfile.loop"
 }
 start() {
 	[ -f "$pidfile.on" ] && return 0
 	echo $$ > "$pidfile.on"
 	( run "$$" ) > /dev/null 2>&1 < /dev/null &
+	echo $! > "$pidfile.loop"
 }
-# run is what systemd does of the start that the process $1 was told of
+# run is what systemd does of the start that the process $1 was told of: it
+# notes each server it starts before it waits for it, so that a stop finds it
 run() {
 	while [ "$(cat "$pidfile.on" 2>/dev/null)" = "$1" ]; do
-		serve
+		SPIFFA_HOME='` + e.home + `' SPIFFA_PORT='` + strconv.Itoa(e.port) + `' '` + u.program + `' serve --service systemd >> '` + filepath.Join(e.home, "server.log") + `' 2>&1 &
+		echo $! > "$pidfile"
+		wait $!
 		[ $? -eq 78 ] && rm -f "$pidfile.on"
 		sleep 0.2
 	done
-}
-serve() {
-	SPIFFA_HOME='` + e.home + `' SPIFFA_PORT='` + strconv.Itoa(e.port) + `' sh -c 'echo $$ > "$0"; exec "$1" serve --service systemd' "$pidfile" '` + u.program + `' >> '` + filepath.Join(e.home, "server.log") + `' 2>&1
 }
 case "$*" in
 "--user show-environment") exit 0 ;;

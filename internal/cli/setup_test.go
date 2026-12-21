@@ -302,7 +302,10 @@ func TestSetupRestartsTheUnit(t *testing.T) {
 		t.Fatal(err)
 	}
 	// what the unit then starts is this binary still
-	if err := os.WriteFile(script, []byte(strings.Replace(string(text), "'"+u.program+"' >>", "'"+exe+"' >>", 1)), 0o755); err != nil {
+	if !strings.Contains(string(text), "'"+u.program+"' serve ") {
+		t.Fatal("the stand-in for systemctl no longer runs the unit's program as this test expects")
+	}
+	if err := os.WriteFile(script, []byte(strings.Replace(string(text), "'"+u.program+"' serve ", "'"+exe+"' serve ", 1)), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if out := u.withTools(installs).ok("setup"); !strings.HasSuffix(out, "\nRestarting Spiffa ...\nSpiffa runs again.\n") {
