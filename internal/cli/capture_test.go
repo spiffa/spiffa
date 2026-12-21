@@ -510,8 +510,20 @@ func TestCaptureCopy(t *testing.T) {
 func devtoolsShell(t *testing.T) (port int, ws string) {
 	t.Helper()
 	port = freePort(t)
+	// the profile is a folder of its own, removed once the shell's helper
+	// processes have let go of it: on Windows they hold its files a moment after
+	// the shell ends, which t.TempDir's removal does not wait for
+	profile, err := os.MkdirTemp("", "devtools-shell-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		for until := time.Now().Add(time.Minute); os.RemoveAll(profile) != nil && time.Now().Before(until); {
+			time.Sleep(200 * time.Millisecond)
+		}
+	})
 	shell := exec.Command(derivetest.HeadlessShell(t),
-		"--remote-debugging-port="+strconv.Itoa(port), "--user-data-dir="+t.TempDir(),
+		"--remote-debugging-port="+strconv.Itoa(port), "--user-data-dir="+profile,
 		// Ubuntu 24.04 lets no unprivileged program make the sandbox's namespaces;
 		// Playwright's own launches add this too
 		"--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "about:blank")
