@@ -151,7 +151,10 @@ What to keep to:
 ## Releases
 A release holds the Windows installer `Spiffa_<version>_x64-setup.exe`, with the `spiffa` command in it, and
 `SHA256SUMS`. The workflow's `macos` input adds the signed macOS `Spiffa_<version>_universal.dmg`, which needs Apple's
-secrets; until a release has it, macOS and Linux build Spiffa from source. Its version is the Makefile's `VERSION`, and
+secrets; until a release has it, macOS and Linux build Spiffa from source. Those six `APPLE_*` secrets are environment
+secrets of the environment `release` (Settings → Environments → release → Environment secrets), which only the
+`app-macos` job names: it waits for the owner's approval, and runs from main only. The API key among them is an App Store
+Connect key with the lowest role that can notarise, Developer; revoke it and the certificate on any doubt. Its version is the Makefile's `VERSION`, and
 its notes are that version's section of `CHANGELOG.md`.
 
 [`.github/workflows/release.yml`](../.github/workflows/release.yml) makes it. Nothing starts it but the maintainer, by

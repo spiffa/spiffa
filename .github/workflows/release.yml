@@ -246,12 +246,14 @@ jobs:
           path: ${{ runner.temp }}/logs
           retention-days: 7
 
-  # The .dmg, signed and notarised, when the run is asked for it (macos). Apple's secrets reach only the steps that need them, and a missing one stops the job
-  # before it bills a macOS minute more.
+  # The .dmg, signed and notarised, when the run is asked for it (macos). Apple's secrets are environment secrets of the
+  # environment release, which waits for the owner's approval and takes runs from main only. They reach only the steps
+  # that need them, and a missing one stops the job before it bills a macOS minute more.
   app-macos:
     name: The macOS app
     needs: [preflight, page, test]
     if: ${{ inputs.macos }}
+    environment: release
     runs-on: macos-15
     timeout-minutes: 60
     permissions:
@@ -268,7 +270,7 @@ jobs:
         run: |
           missing=0
           for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_API_ISSUER APPLE_API_KEY APPLE_API_PRIVATE_KEY; do
-            if [ -z "${!name}" ]; then echo "::error::the secret $name is missing (see .agents/skills/spiffa-release)"; missing=1; fi
+            if [ -z "${!name}" ]; then echo "::error::the environment secret $name of the environment release is missing (see .agents/skills/spiffa-release)"; missing=1; fi
           done
           exit $missing
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

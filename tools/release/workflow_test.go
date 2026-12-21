@@ -486,3 +486,18 @@ func TestReleaseWorkflowReleaseJob(t *testing.T) {
 		t.Errorf("publish runs if %q, want only when draft is off", got)
 	}
 }
+
+// Apple's secrets are the environment release's, whose deployments the owner
+// approves: app-macos alone names it.
+func TestReleaseWorkflowEnvironment(t *testing.T) {
+	w, _ := workflow(t)
+	for id, j := range w.Jobs {
+		name := ""
+		if j.Environment != nil {
+			name = text(j.Environment.Name)
+		}
+		if want := map[bool]string{true: "release", false: ""}[id == "app-macos"]; name != want {
+			t.Errorf("the job %s has the environment %q, want %q", id, name, want)
+		}
+	}
+}

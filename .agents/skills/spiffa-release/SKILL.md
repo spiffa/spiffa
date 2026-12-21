@@ -60,14 +60,17 @@ it.
 |---|---|
 | A test failed | Fix it on a branch, merge, and the maintainer starts the run again. The `logs-…` artifacts have what the tests said. |
 | Notarisation was rejected | Read the `notarytool` output in the `app-macos` job. |
-| A secret is missing | The first step of `app-macos` names it: tell the maintainer. |
+| A secret is missing | The first step of `app-macos` names it: tell the maintainer, who adds it to the environment `release`. |
+| `app-macos` waits | It waits for the owner's approval of the environment `release`: Review deployments on the run's page. |
 | Two drafts for one version | The maintainer deletes the extra one; agents never delete releases. |
 | `publish` failed after the draft was made | The maintainer starts the same version again: the draft is updated and published. |
 | A tag exists without a release | The maintainer bumps the version; nobody deletes tags. |
 
 ## Secrets and settings
 
-Repository Actions secrets, read only by the `app-macos` job, so only a run with `macos` needs them:
+Environment secrets of the environment `release` (Settings → Environments → release → Environment secrets), never
+repository secrets. Only the `app-macos` job names that environment, so only a run with `macos` needs them, and that job
+waits until the owner approves it; the environment takes deployments from main only.
 
 | Secret | What |
 |---|---|
@@ -77,6 +80,9 @@ Repository Actions secrets, read only by the `app-macos` job, so only a run with
 | `APPLE_API_ISSUER` | the App Store Connect API keys' issuer id |
 | `APPLE_API_KEY` | the API key's id |
 | `APPLE_API_PRIVATE_KEY` | the key's `.p8` in base64 |
+
+The API key is an App Store Connect team key with the lowest role that can notarise, Developer, made for this alone.
+Revoke it, and the certificate, on any doubt, and make new ones.
 
 Settings, under Actions: only actions created by GitHub, pinned to a full commit SHA; workflow permissions read-only; no
 pull requests by Actions.
