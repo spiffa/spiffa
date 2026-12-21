@@ -510,7 +510,9 @@ func devtoolsShell(t *testing.T) (port int, ws string) {
 	port = freePort(t)
 	shell := exec.Command(derivetest.HeadlessShell(t),
 		"--remote-debugging-port="+strconv.Itoa(port), "--user-data-dir="+t.TempDir(),
-		"--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "about:blank")
+		// Ubuntu 24.04 lets no unprivileged program make the sandbox's namespaces;
+		// Playwright's own launches add this too
+		"--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "about:blank")
 	if err := shell.Start(); err != nil {
 		t.Fatal(err)
 	}

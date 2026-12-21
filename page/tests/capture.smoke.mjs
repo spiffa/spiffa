@@ -215,7 +215,7 @@ const version = async () => {
 
 // a headless shell on DEVTOOLS_PORT with `flags` and a profile of its own (in `shell`): its DevTools ws address
 async function startShell(name, flags) {
-  shell = spawn(chromiumPath(), [`--remote-debugging-port=${DEVTOOLS_PORT}`, `--user-data-dir=${folder(name)}`, ...flags, "about:blank"], { stdio: "ignore" });
+  shell = spawn(chromiumPath(), [`--remote-debugging-port=${DEVTOOLS_PORT}`, `--user-data-dir=${folder(name)}`, "--no-sandbox", ...flags, "about:blank"], { stdio: "ignore" });
   let ws;
   for (let i = 0; !(ws = (await version())?.webSocketDebuggerUrl); i++) {
     if (i > 100) throw new Error(`the headless shell did not answer on port ${DEVTOOLS_PORT}`);
@@ -257,7 +257,7 @@ async function overCDP() {
 async function goneDuringShot() {
   // the shell in a process group of its own, so that every process of it can be killed at once, as a browser that
   // crashes or is closed under the capture
-  shell = spawn(chromiumPath(), [`--remote-debugging-port=${DEVTOOLS_PORT}`, `--user-data-dir=${folder("gone-profile")}`, "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "about:blank"], { stdio: "ignore", detached: true });
+  shell = spawn(chromiumPath(), [`--remote-debugging-port=${DEVTOOLS_PORT}`, `--user-data-dir=${folder("gone-profile")}`, "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "about:blank"], { stdio: "ignore", detached: true });
   let ws;
   for (let i = 0; !(ws = (await version())?.webSocketDebuggerUrl); i++) {
     if (i > 100) throw new Error(`the headless shell did not answer on port ${DEVTOOLS_PORT}`);
