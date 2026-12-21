@@ -852,6 +852,9 @@ func TestOffIsNotedFirst(t *testing.T) {
 				if data, _ := os.ReadFile(path); strings.Contains(string(data), "SPIFFA_REMOTE=off") && q.CutShort() == "" {
 					unnoted = true
 				}
+				// a pause between the looks: on Windows a file that is open cannot be
+				// replaced, and Off's write would wait for ever on one that always is
+				time.Sleep(200 * time.Microsecond)
 			}
 		}()
 		if err := q.Off(t.Context()); err != nil {

@@ -71,6 +71,7 @@ func TestSeams(t *testing.T) {
 		`{"kind": "text", "item": 0, "path": "a.txt", "side": "new", "quote": "two", "prefix": "one\n"}`: "filled by Spiffa",
 		`{"kind": "text", "name": "a.txt", "quote": "two"}`:                                              "name",
 		`{"kind": "text", "item": 0, "path": "a.txt", "side": "left", "quote": "two"}`:                   "side",
+
 		`{"kind": "code", "item": 3}`:   "unknown item",
 		`{"kind": "sketch", "item": 0}`: "anchor",
 	} {
