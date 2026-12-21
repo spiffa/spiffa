@@ -1,0 +1,27 @@
+/* Tailwind input of the desktop app's own pages: the review page's theme, and of HeroUI what they use. */
+@layer theme, base, components, utilities;
+@import "tailwindcss" source(none);
+@source "./Page.jsx";
+@source "../../page/src/StateCard.jsx";
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/components/card.css" layer(components);
+@import "@heroui/styles/components/link.css" layer(components);
+@import "@heroui/styles/components/spinner.css" layer(components);
+@import "@heroui/styles/components/typography.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "../../page/src/theme.css";
+
+/* the fonts that the review page has, for Latin letters; others take the system's */
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 100 900;
+  src: url("inter.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-weight: 100 900;
+  src: url("geist-mono.woff2") format("woff2-variations");
+}

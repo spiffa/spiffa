@@ -1,0 +1,10 @@
+{
+  "sections": [
+    { "label": "Guide", "items": ["docs/guide/*.md", "@demos"] },
+    { "label": "Using it", "items": ["docs/a.md", "docs/b.md", "page/docs/c.md"] },
+    { "label": "For agents", "items": ["skills/spiffa/SKILL.md"] },
+    { "label": "Changes", "items": ["CHANGELOG.md"] }
+  ],
+  "github": ["LICENSE"],
+  "landing": { "sections": ["How it works", "What you can review"], "install": "README.md#install" }
+}

@@ -1,0 +1,35 @@
+[package]
+name = "spiffa-app"
+# the release version is the Makefile's VERSION, given to tauri build by --config
+version = "0.0.0"
+description = "Spiffa: a review suite in a desktop window"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Timo Korkalainen <timo@timokorkalainen.net>"]
+repository = "https://github.com/spiffa/spiffa"
+homepage = "https://spiffa.github.io/"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+spiffa-app-core = { path = "../core" }
+log = "0.4"
+tauri = { version = "2.12", features = ["tray-icon"] }
+tauri-plugin-deep-link = "2.6"
+tauri-plugin-log = "2.10"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = { version = "2.5", features = ["deep-link"] }
+tauri-plugin-window-state = "2.5"
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Threading"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSURL"] }
+objc2-service-management = { version = "0.3", default-features = false, features = ["std", "SMAppService"] }
+tauri-plugin-autostart = "2"

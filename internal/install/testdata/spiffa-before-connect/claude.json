@@ -1,0 +1,1 @@
+{"mcpServers":{"blender":{"command":"uvx","type":"stdio"},"spiffa":{"headersHelper":"spiffa token --headers-json --agent claude-code","timeout":3660000,"type":"http","url":"http://127.0.0.1:7531/mcp"}}}

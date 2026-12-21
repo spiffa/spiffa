@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "kind": "link",
+      "path": "/home/u/.local/bin/spiffa",
+      "content": "/home/u/spiffa/dist/spiffa-linux-amd64"
+    },
+    {
+      "kind": "systemd-unit",
+      "path": "/home/u/.config/systemd/user/spiffa.service",
+      "content": "[Unit]\nDescription=Spiffa, the owner's review suite\n\n[Service]\nExecStart=/home/u/.local/bin/spiffa serve\nEnvironment=SPIFFA_HOME=/home/u/.spiffa\nEnvironment=SPIFFA_PORT=7531\nEnvironment=SPIFFA_TUNNEL_PORT=7532\nEnvironment=SPIFFA_TUNNEL_METRICS=http://127.0.0.1:20242\nRestart=always\nRestartSec=2\nRestartPreventExitStatus=78\n\n[Install]\nWantedBy=default.target\n"
+    },
+    {
+      "kind": "systemd-unit",
+      "path": "/home/u/.config/systemd/user/spiffa-tunnel.service",
+      "content": "[Unit]\nDescription=Spiffa's quick tunnel, which paired devices reach Spiffa through\n\n[Service]\nExecStart=/home/u/.local/bin/cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20242 --url http://127.0.0.1:7532\nRestart=always\nRestartSec=5\n\n[Install]\nWantedBy=default.target\n"
+    },
+    {
+      "kind": "link",
+      "path": "/home/u/.claude/skills/spiffa",
+      "content": "/home/u/spiffa/skill"
+    },
+    {
+      "kind": "claude-mcp",
+      "path": "/home/u/.claude.json",
+      "content": "{\"type\":\"http\",\"url\":\"http://127.0.0.1:7531/mcp\",\"headersHelper\":\"spiffa token --headers-json --agent claude-code\",\"timeout\":3600000}"
+    },
+    {
+      "kind": "claude-hook",
+      "path": "/home/u/.claude/settings.json",
+      "content": "{\"matcher\":\"startup|resume|compact\",\"hooks\":[{\"type\":\"command\",\"command\":\"spiffa inbox --brief --hook\"}]}",
+      "backup": "/home/u/.claude/settings.json.spiffa-backup"
+    },
+    {
+      "kind": "codex-mcp",
+      "path": "/home/u/.codex/config.toml",
+      "content": "[mcp_servers.spiffa]\nurl = \"http://127.0.0.1:7531/mcp\"\nhttp_headers_helper = \"spiffa token --headers-json --agent codex\"\ntool_timeout_sec = 120\ndefault_tools_approval_mode = \"approve\"\n",
+      "backup": "/home/u/.codex/config.toml.spiffa-backup"
+    },
+    {
+      "kind": "link",
+      "path": "/home/u/.codex/skills/spiffa",
+      "content": "/home/u/spiffa/skill"
+    },
+    {
+      "kind": "wslconfig",
+      "path": "/mnt/c/Users/u/.wslconfig",
+      "section": "general",
+      "content": "[general]\ninstanceIdleTimeout=-1\n",
+      "backup": "/mnt/c/Users/u/.wslconfig.spiffa-backup"
+    },
+    {
+      "kind": "wslconfig",
+      "path": "/mnt/c/Users/u/.wslconfig",
+      "section": "wsl2",
+      "content": "vmIdleTimeout=-1",
+      "backup": "/mnt/c/Users/u/.wslconfig.spiffa-backup"
+    },
+    {
+      "kind": "windows-task",
+      "path": "Spiffa WSL",
+      "content": "conhost.exe --headless wsl.exe -d Ubuntu --exec /bin/true"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+/* Spiffa's type and ground on HeroUI's tokens: the review page's (app.css) and the desktop app's own pages'
+   (app/ui-src/page.css) */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* heroui.com's docs navigation type */
+  --text-nav: 0.8125rem;
+  --text-nav--line-height: 1.125rem;
+  /* the diff's code, a row every 20 px */
+  --text-code: 0.8125rem;
+  --text-code--line-height: 1.25rem;
+}
+/* amber as text: HeroUI's warning colour is 1.9:1 on the light canvas, so text-warning takes the tone it gives warning
+   text on a tint, 5.2:1 there; borders and fills keep the amber */
+@theme inline {
+  --text-color-warning: var(--warning-soft-foreground);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}

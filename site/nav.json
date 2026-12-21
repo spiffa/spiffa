@@ -1,0 +1,28 @@
+{
+  "sections": [
+    { "label": "Guide", "items": ["docs/guide/what-is-spiffa.md", "docs/download.md", "docs/install.md", "docs/guide/first-steps.md", "docs/agents.md", "docs/remote-access.md", "@demos"] },
+    { "label": "Using Spiffa", "items": ["docs/desktop-app.md", "docs/operations.md", "docs/projects.md", "docs/data.md"] },
+    { "label": "For agents", "items": ["skills/spiffa/SKILL.md", "skills/spiffa/references/*.md", "docs/mcp.md", "docs/commands.md", "docs/http-api.md"] },
+    { "label": "Looks and scenes", "items": ["docs/profiles.md", "page/docs/render-profiles.md", "docs/scene-styles.md", "page/docs/automation.md"] },
+    { "label": "Contributors", "items": ["docs/development.md", "docs/desktop-app-build.md", "docs/notes/measurements.md"] },
+    { "label": "Changes", "items": ["CHANGELOG.md"] }
+  ],
+  "labels": {
+    "docs/install.md": "Install",
+    "docs/operations.md": "Running Spiffa",
+    "docs/projects.md": "Projects",
+    "docs/data.md": "Your data",
+    "skills/spiffa/SKILL.md": "The agents' skill",
+    "skills/spiffa/references/commands.md": "Skill: the command",
+    "skills/spiffa/references/media.md": "Skill: pictures, video, sound",
+    "skills/spiffa/references/models.md": "Skill: 3D models",
+    "skills/spiffa/references/scenes.md": "Skill: scenes",
+    "docs/commands.md": "Commands",
+    "docs/profiles.md": "Render profiles",
+    "page/docs/automation.md": "Automation",
+    "docs/development.md": "Development",
+    "CHANGELOG.md": "Changelog"
+  },
+  "github": ["CONTRIBUTING.md", "SECURITY.md", "LICENSE", "NOTICE", "THIRD_PARTY.md", "page/docs/ui-spec.md", "AGENTS.md"],
+  "landing": { "sections": ["How it works", "What you can review"], "install": "docs/install.md", "docs": "docs/guide/what-is-spiffa.md" }
+}

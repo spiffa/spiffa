@@ -1,0 +1,6 @@
+[wsl2]
+memory=48GB
+vmIdleTimeout=-1
+
+[general]
+instanceIdleTimeout=-1

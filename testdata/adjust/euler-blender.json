@@ -1,0 +1,28 @@
+{
+  "about": "Blender's own XYZ Euler angles of turns in Blender's axes, shared by the page's adjust/math.js eulerXYZDeg (page/tests/adjust-math.test.mjs) and its Go twin in internal/parts: each must give every case's euler_blender_deg from its q_blender to within the tolerance, in degrees. q_blender is [x, y, z, w], as an Adjust anchor stores it; euler_blender_deg is what Blender 5.2.3 reads from it with mathutils' Quaternion((w, x, y, z)).to_euler('XYZ'): the matrix Rz·Ry·Rx, X turning first, so the angles typed into an object's XYZ Euler rotation give the turn. Blender computes in single precision, so each q_blender is the single-precision quaternion it read, and the tolerance covers its rounding. With Y at ±90° (the gimbal cases) Blender reads X and Z together as X; of a turn's two readings it gives the one with the smaller angles.",
+  "tolerance": 1e-4,
+  "cases": [
+    {"case": "no turn", "q_blender": [0, 0, 0, 1], "euler_blender_deg": [0, 0, 0]},
+    {"case": "90 deg about Z, glTF's up", "q_blender": [0, 0, 0.7071067690849304, 0.7071068286895752], "euler_blender_deg": [0, 0, 89.999996]},
+    {"case": "90 deg about X", "q_blender": [0.7071067690849304, 0, 0, 0.7071068286895752], "euler_blender_deg": [89.999996, 0, 0]},
+    {"case": "-45 deg about Y", "q_blender": [0, -0.3826834559440613, 0, 0.9238795042037964], "euler_blender_deg": [0, -45.000001, 0]},
+    {"case": "180 deg about Z", "q_blender": [0, 0, -1, -4.371138828673793e-8], "euler_blender_deg": [0, 0, 179.999991]},
+    {"case": "Euler XYZ (30, 20, 10)", "q_blender": [0.23929837346076965, 0.18930788338184357, 0.03813457861542702, 0.9515486359596252], "euler_blender_deg": [30.000001, 19.999999, 10]},
+    {"case": "Euler XYZ (30, 20, 10) with the quaternion's sign flipped", "q_blender": [-0.23929837346076965, -0.18930788338184357, -0.03813457861542702, -0.9515486359596252], "euler_blender_deg": [30.000001, 19.999999, 10]},
+    {"case": "(0.1, 0.2, 0.3, 0.9) made unit", "q_blender": [0.10259783267974854, 0.20519566535949707, 0.3077934980392456, 0.9233804941177368], "euler_blender_deg": [19.44004, 18.408483, 40.049736]},
+    {"case": "15 deg about a tilted axis", "q_blender": [0.026172058656811714, 0.039258088916540146, 0.12170007079839706, 0.9914448857307434], "euler_blender_deg": [3.53219, 4.098664, 14.122555]},
+    {"case": "Euler XYZ (40, 89, -25): Y near 90 deg but not at it", "q_blender": [0.3807191550731659, 0.5902273058891296, -0.3791083097457886, 0.602462887763977], "euler_blender_deg": [39.999978, 89.000001, -24.999983]},
+    {"case": "gimbal: Euler XYZ (30, 90, 10), X and Z merge into X", "q_blender": [0.12278780341148376, 0.6963642239570618, -0.12278781831264496, 0.6963642239570618], "euler_blender_deg": [20.000001, 89.999996, 0]},
+    {"case": "gimbal: Euler XYZ (30, -90, 10)", "q_blender": [0.2418447881937027, -0.6644631028175354, 0.2418448030948639, 0.6644630432128906], "euler_blender_deg": [40.000009, -89.999989, 0]},
+    {"case": "gimbal: 90 deg about Y alone", "q_blender": [0, 0.7071067690849304, 0, 0.7071068286895752], "euler_blender_deg": [0, 89.999996, 0]},
+    {"case": "two readings: Euler XYZ (179, 80, 179) reads as the smaller (-1, 100, -1)", "q_blender": [0.001075567677617073, 0.7660350799560547, 0.001075567677617073, 0.6427969932556152], "euler_blender_deg": [-1.000003, 100.000001, -1.000003]},
+    {"case": "random turn 1", "q_blender": [0.09775259345769882, -0.7930458188056946, 0.29969775676727295, -0.5212523937225342], "euler_blender_deg": [64.369342, 129.810914, 46.898698]},
+    {"case": "random turn 2", "q_blender": [0.40045782923698425, -0.6267968416213989, -0.5591281652450562, -0.3662443459033966], "euler_blender_deg": [-75.358857, 114.914682, 12.677993]},
+    {"case": "random turn 3", "q_blender": [-0.6457542181015015, -0.569338321685791, 0.03235601261258125, 0.5077484250068665], "euler_blender_deg": [-124.851104, -32.437087, 65.528288]},
+    {"case": "random turn 4", "q_blender": [0.7189271450042725, -0.4255586862564087, 0.4277240037918091, 0.34510281682014465], "euler_blender_deg": [-18.460133, -114.669901, 130.650222]},
+    {"case": "random turn 5", "q_blender": [0.4708447754383087, -0.18679119646549225, -0.8361384272575378, 0.21044421195983887], "euler_blender_deg": [46.36188, 45.134488, -131.564538]},
+    {"case": "random turn 6", "q_blender": [0.2092217206954956, -0.004609665367752314, -0.6063950061798096, 0.7671312689781189], "euler_blender_deg": [19.694512, 14.280519, -74.159373]},
+    {"case": "random turn 7", "q_blender": [-0.38086438179016113, -0.2174982726573944, 0.15378352999687195, 0.885430634021759], "euler_blender_deg": [-50.309596, -15.546356, 27.041605]},
+    {"case": "random turn 8", "q_blender": [-0.5268529653549194, -0.5154004693031311, 0.6475539207458496, -0.19355176389217377], "euler_blender_deg": [79.439191, 118.13431, -38.324704]}
+  ]
+}

@@ -1,0 +1,13 @@
+# What the sync and the build write: the pages, pictures, icon, logos and version from the repo, the built site, the
+# media restored from gh-pages, the preview shots and the publish worktree
+node_modules/
+dist/
+.astro/
+src/content/docs/
+src/generated/
+public/docs/
+public/favicon.svg
+public/og.png
+public/media/
+.preview/
+.publish/

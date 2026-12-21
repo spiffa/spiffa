@@ -1,0 +1,15 @@
+[Unit]
+Description=Spiffa, the owner's review suite
+
+[Service]
+ExecStart=/home/u/.local/bin/spiffa serve
+Environment=SPIFFA_HOME=/home/u/.spiffa
+Environment=SPIFFA_PORT=7531
+Environment=SPIFFA_TUNNEL_PORT=7532
+Environment=SPIFFA_TUNNEL_METRICS=http://127.0.0.1:20242
+Restart=always
+RestartSec=2
+RestartPreventExitStatus=78
+
+[Install]
+WantedBy=default.target

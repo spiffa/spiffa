@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assets.json",
+  "description": "A project's assets, each under a permanent UUID.",
+  "type": "object",
+  "required": ["schema", "assets"],
+  "properties": {
+    "schema": {
+      "description": "The format's version.",
+      "const": 1
+    },
+    "referencePath": {
+      "description": "The folder for reference pictures.",
+      "type": "string",
+      "default": "assets/reference"
+    },
+    "assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "name", "kind", "use", "status", "version", "files", "decisions"],
+      "properties": {
+        "id": {
+          "description": "A UUID, v7 so ids sort by creation.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "description": "A human slug, unique in the file.",
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": { "enum": ["model", "image", "scene", "audio", "video", "text"] },
+        "use": { "enum": ["game", "marketing", "store", "reference"] },
+        "status": { "enum": ["wip", "in-review", "accepted", "retired"] },
+        "version": {
+          "description": "The team's count for the asset, raised by one on each accept.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "files": {
+          "description": "Repository paths, for the build.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "decisions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/decision" }
+        },
+        "category": {
+          "description": "The asset's category: lowercase words joined by '-', levels joined by '/', at most 4 levels.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*){0,3}$",
+          "maxLength": 80
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["id", "text", "from", "refs", "by", "at"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "text": { "type": "string" },
+        "from": {
+          "description": "The threads the decision came from.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "by": {
+          "type": "object",
+          "required": ["asked", "agent"],
+          "properties": {
+            "asked": { "type": "string" },
+            "agent": { "type": "string" }
+          }
+        },
+        "at": { "type": "string", "format": "date-time" },
+        "updated": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

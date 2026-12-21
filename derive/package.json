@@ -1,0 +1,21 @@
+{
+  "name": "spiffa-derive",
+  "description": "The pinned node tools that make Spiffa's derived files (model stats, light copies, thumbnails, pictures) and its test fixtures. Install with make derive in the checkout.",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Timo Korkalainen <timo@timokorkalainen.net>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spiffa/spiffa.git"
+  },
+  "homepage": "https://spiffa.github.io/",
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.1.1",
+    "playwright-core": "1.63.0",
+    "sharp": "0.35.5"
+  }
+}

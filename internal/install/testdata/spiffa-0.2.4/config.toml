@@ -1,0 +1,7 @@
+model = "gpt-5"
+
+[mcp_servers.spiffa]
+url = "http://127.0.0.1:7531/mcp"
+http_headers_helper = "spiffa token --headers-json --agent codex"
+tool_timeout_sec = 120
+default_tools_approval_mode = "approve"

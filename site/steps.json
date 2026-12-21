@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "title": "The review loop",
+    "steps": [
+      "An agent publishes its work to Spiffa",
+      "Pin a note on the exact spot",
+      "The agent reads it, fixes it and answers",
+      "The next version, ready for your verdict"
+    ]
+  },
+  "code": {
+    "title": "A code review",
+    "steps": ["A branch becomes a local pull request", "Comment on a line of the diff", "The agent answers in the thread"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "frames": [
+    {"rate": [24, 1], "frame": 0, "seconds": 0},
+    {"rate": [24, 1], "frame": 1, "seconds": 0.041666666666666664},
+    {"rate": [24, 1], "frame": 89397, "seconds": 3724.875},
+    {"rate": [25, 1], "frame": 100, "seconds": 4},
+    {"rate": [30000, 1001], "frame": 1, "seconds": 0.03336666666666667},
+    {"rate": [30000, 1001], "frame": 30000, "seconds": 1001},
+    {"rate": [24000, 1001], "frame": 1, "seconds": 0.04170833333333333},
+    {"rate": [24000, 1001], "frame": 24000, "seconds": 1001},
+    {"rate": [60000, 1001], "frame": 59940, "seconds": 999.999},
+    {"rate": [30, 1], "frame": 7, "seconds": 0.23333333333333334},
+    {"rate": [60, 1], "frame": 3, "seconds": 0.05}
+  ],
+  "labels": [
+    {"rate": [24, 1], "label": "24"},
+    {"rate": [30000, 1001], "label": "29.97"},
+    {"rate": [24000, 1001], "label": "23.976"},
+    {"rate": [60000, 1001], "label": "59.94"},
+    {"rate": [25, 1], "label": "25"}
+  ],
+  "timecodes": [
+    {"seconds": 0, "timecode": "00:00.000"},
+    {"seconds": 133.04, "timecode": "02:13.040"},
+    {"seconds": 59.9996, "timecode": "01:00.000"},
+    {"seconds": 3724.875, "timecode": "1:02:04.875"},
+    {"seconds": 3725.5, "timecode": "1:02:05.500"}
+  ]
+}

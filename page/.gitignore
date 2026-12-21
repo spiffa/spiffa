@@ -1,0 +1,4 @@
+node_modules/
+public/dist/
+# the smoke tests' screenshots
+tests/out/

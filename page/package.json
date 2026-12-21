@@ -1,0 +1,56 @@
+{
+  "name": "spiffa",
+  "description": "The review page of Spiffa, a review suite for what AI agents make (code, text, pictures, 3D models, scenes, video and sound): numbered versions, notes on spots of them and verdicts. Its version is the Makefile's VERSION.",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Timo Korkalainen <timo@timokorkalainen.net>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spiffa/spiffa.git"
+  },
+  "homepage": "https://spiffa.github.io/",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i src/app.css -o public/dist/tailwind.css",
+    "build:js": "esbuild app=src/main.jsx profile-check=src/check/profile-check.js --bundle --minify --format=esm --jsx=automatic --target=es2022 --outdir=public/dist --entry-names=[name] --splitting '--chunk-names=[name]-[hash]' '--asset-names=[name]-[hash]' --loader:.woff2=file --loader:.woff=file --loader:.md=text --define:process.env.NODE_ENV='\"production\"' --legal-comments=none --log-level=warning",
+    "build:decoders": "d=public/dist/basis-r$(node --input-type=module -e \"import { REVISION } from 'three'; console.log(REVISION)\") && mkdir -p $d && cp node_modules/three/examples/jsm/libs/basis/basis_transcoder.js node_modules/three/examples/jsm/libs/basis/basis_transcoder.wasm $d/",
+    "build": "rm -rf public/dist && npm run build:css && npm run build:js && npm run build:decoders",
+    "dev": "npm run build:decoders && npm run build:css -- --watch=always & npm run build:js -- --watch=forever"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@gravity-ui/icons": "^2.24.0",
+    "@heroui/react": "^3.2.8",
+    "@heroui/styles": "^3.2.8",
+    "camera-controls": "3.1.2",
+    "diff": "8.0.4",
+    "diff2html": "^3.4.56",
+    "highlight.js": "^11.11.1",
+    "mp4box": "2.6.0",
+    "openseadragon": "6.1.1",
+    "perfect-freehand": "1.2.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-aria-components": "1.22.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.9.18",
+    "tus-js-client": "4.3.1",
+    "unified": "11.0.5",
+    "wavesurfer.js": "8.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "approx-string-match": "2.0.3",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "three-r186": "npm:three@0.186.1"
+  }
+}

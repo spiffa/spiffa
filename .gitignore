@@ -1,0 +1,13 @@
+# Spiffa's builds. The release binary is in dist/. The page build lands in web/dist, of which only .gitkeep is in git
+# (a "dist" rule would hide the whole folder).
+/dist/
+!/web/dist/
+/web/dist/*
+!/web/dist/.gitkeep
+node_modules/
+# the checkout's own worktrees
+/.worktrees/
+/page/public/dist/
+/page/tests/out/
+*.log
+.DS_Store

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiffa</title>
+<link rel="icon" href="/icons/icon-192.png">
+<script>
+  // the theme HeroUI's useTheme will apply, set before the first paint; dark unless the user chose otherwise
+  (() => {
+    const t = localStorage.getItem("heroui-theme") || "dark";
+    const r = t === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t;
+    document.documentElement.classList.add(r);
+    document.documentElement.dataset.theme = r;
+  })();
+</script>
+<link rel="stylesheet" href="/dist/app.css">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/dist/app.js"></script>
+</body>
+</html>

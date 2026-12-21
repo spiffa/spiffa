@@ -1,0 +1,10 @@
+[Unit]
+Description=Spiffa's quick tunnel, which paired devices reach Spiffa through
+
+[Service]
+ExecStart=/home/u/.local/bin/cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20242 --url http://127.0.0.1:7532
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

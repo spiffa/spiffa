@@ -1,0 +1,429 @@
+# The release of Spiffa, which the maintainer starts by hand, from main: nothing here runs by itself. It checks that the
+# version can be released, builds the page and the spiffa binaries that the installers carry, and tests Spiffa on Linux,
+# macOS and Windows. docs/development.md, "Releases", has what to do before and after; make release-check rehearses the
+# steps that need neither GitHub nor another system; tools/release/workflow_test.go holds this file to its rules.
+name: Release
+run-name: Spiffa ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, as the Makefile's VERSION has it
+        type: string
+        required: true
+      draft:
+        description: Make only a draft. Without it, the draft becomes the release, with its tag
+        type: boolean
+        default: true
+      macos:
+        description: Build the signed macOS .dmg too, which needs Apple's signing inputs. Without it the release is for Windows
+        type: boolean
+        default: false
+
+permissions: {}
+
+# a second run waits: both would change the one draft
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+# The scripts read these rather than the inputs, which would be read as a part of the script. Their names do not start
+# with SPIFFA_, which would make them settings of every spiffa a step starts.
+env:
+  RELEASE_VERSION: ${{ inputs.version }}
+  RELEASE_PUBLISH: ${{ !inputs.draft }}
+  RELEASE_MACOS: ${{ inputs.macos }}
+
+jobs:
+  preflight:
+    name: Can this version be released?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.preflight.outputs.version }}
+      prerelease: ${{ steps.preflight.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - id: preflight
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          publish=
+          if [ "$RELEASE_PUBLISH" = true ]; then publish=--publish; fi
+          go run ./tools/release preflight --version "$RELEASE_VERSION" --github $publish --output "$GITHUB_OUTPUT"
+
+  page:
+    name: The page and the installers' binaries
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: page/package-lock.json
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: npm ci
+        working-directory: page
+      - run: make page
+      - run: make dist
+      - run: go run ./tools/release verify --version "$RELEASE_VERSION" --cli dist
+      # the tests need the page where it is built too, to see that it is the one the binary holds
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: page
+          path: |
+            page/public/dist
+            web/dist
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cli
+          path: |
+            dist/spiffa-darwin-amd64
+            dist/spiffa-darwin-arm64
+            dist/spiffa-windows-amd64.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  # One run shows everything that fails on a system: no test step waits for the one before it to pass, and each writes
+  # what it says into $LOGS too, which is kept. $LOGS has nothing else, and no step here is given a token or a secret.
+  test:
+    name: Tests on ${{ matrix.os }}
+    needs: [preflight, page]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        include:
+          - os: ubuntu-24.04
+            spiffa: dist/spiffa-linux-amd64
+          - os: macos-15
+            spiffa: dist/spiffa-universal
+          - os: windows-2025
+            spiffa: dist/spiffa-windows-amd64.exe
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            page/package-lock.json
+            derive/package-lock.json
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      # Linux builds its own, with make check. The tests' temporary files go where no link leads: macOS' own folder for
+      # them is behind one, and Windows gives its by a short name (RUNNER~1).
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ runner.os != 'Linux' }}
+        with:
+          name: page
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ runner.os != 'Linux' }}
+        with:
+          name: cli
+          path: dist
+      - name: Folders for the logs and the temporary files
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"
+          echo "LOGS=$RUNNER_TEMP/logs" >> "$GITHUB_ENV"
+          for name in TMPDIR TEMP TMP; do echo "$name=$RUNNER_TEMP" >> "$GITHUB_ENV"; done
+      - name: npm packages
+        run: (cd page && npm ci) && (cd derive && npm ci)
+      - name: The headless Chromium
+        if: ${{ !cancelled() }}
+        working-directory: derive
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        run: |
+          deps=
+          if [ "$RUNNER_OS" = Linux ]; then deps=--with-deps; fi
+          npx playwright-core install $deps --only-shell chromium
+      # The tests expect an ffmpeg with libwebp and zimg, which Homebrew's plain ffmpeg lacks. Its ffmpeg-full is
+      # keg-only: its folder goes first on the PATH of the steps after this one.
+      - name: ffmpeg
+        if: ${{ !cancelled() }}
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_CLEANUP: 1
+        run: |
+          case $RUNNER_OS in
+            Linux) sudo apt-get update && sudo apt-get install -y ffmpeg ;;
+            macOS) brew install ffmpeg-full && echo "$(brew --prefix ffmpeg-full)/bin" >> "$GITHUB_PATH" ;;
+            Windows) command -v ffmpeg || choco install ffmpeg -y --no-progress ;;
+          esac
+
+      # The tests have a home and a port of their own, as docs/development.md asks.
+      - name: make check
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        timeout-minutes: 45
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+          SPIFFA_HOME: ${{ runner.temp }}/home
+          SPIFFA_PORT: 7631
+        run: make check 2>&1 | tee "$LOGS/make-check.txt"
+      - name: go test
+        if: ${{ !cancelled() && runner.os != 'Linux' }}
+        timeout-minutes: 40
+        env:
+          GOFLAGS: -buildvcs=false
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+          SPIFFA_HOME: ${{ runner.temp }}/home
+          SPIFFA_PORT: 7631
+          SPIFFA_REQUIRE_BUILD: 1
+          SPIFFA_REQUIRE_TOOLS: 1
+        # a package that hangs ends well before the step, says where, and lets the others finish
+        run: go test -timeout 20m ./... 2>&1 | tee "$LOGS/go-test.txt"
+
+      # what the .dmg's app carries: one file with the binaries of both kinds of Mac
+      - name: The universal spiffa
+        if: ${{ !cancelled() && runner.os == 'macOS' }}
+        timeout-minutes: 5
+        run: |
+          {
+            lipo -create -output dist/spiffa-universal dist/spiffa-darwin-amd64 dist/spiffa-darwin-arm64
+            chmod +x dist/spiffa-universal
+            lipo -info dist/spiffa-universal
+            for processor in arm64 x86_64; do
+              echo "$processor: $(arch -$processor dist/spiffa-universal version)"
+              test "$(arch -$processor dist/spiffa-universal version)" = "spiffa $RELEASE_VERSION"
+            done
+          } 2>&1 | tee "$LOGS/universal.txt"
+      # The built program itself, as someone has it who just got it, and then its install and uninstall: the systemd unit,
+      # the LaunchAgent, or the task that starts it when Windows logs on. That part is for a machine that is thrown away,
+      # as a runner is. The Linux runner's user has no log-in session to run a unit in, so lingering has systemd make one.
+      - name: The built spiffa
+        if: ${{ !cancelled() }}
+        timeout-minutes: 12
+        env:
+          SPIFFA_SMOKE_BIN: ${{ matrix.spiffa }}
+          SPIFFA_SMOKE_SERVICE: 1
+          SPIFFA_SMOKE_SETUP: 1
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            make binary
+            sudo loginctl enable-linger "$(id -un)"
+            XDG_RUNTIME_DIR=/run/user/$(id -u)
+            export XDG_RUNTIME_DIR DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+            for _ in 1 2 3 4 5 6 7 8 9 10; do systemctl --user show-environment > /dev/null 2>&1 && break; sleep 1; done
+          fi
+          go test -tags smoke -timeout 10m -v ./internal/smoketest 2>&1 | tee "$LOGS/built-spiffa.txt"
+
+      - name: Keep the logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.os }}
+          path: ${{ runner.temp }}/logs
+          retention-days: 7
+
+  # The .dmg, signed and notarised, when the run is asked for it (macos). Apple's secrets reach only the steps that need them, and a missing one stops the job
+  # before it bills a macOS minute more.
+  app-macos:
+    name: The macOS app
+    needs: [preflight, page, test]
+    if: ${{ inputs.macos }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Apple's signing inputs are all there
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_PRIVATE_KEY: ${{ secrets.APPLE_API_PRIVATE_KEY }}
+        run: |
+          missing=0
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_API_ISSUER APPLE_API_KEY APPLE_API_PRIVATE_KEY; do
+            if [ -z "${!name}" ]; then echo "::error::the secret $name is missing (see .agents/skills/spiffa-release)"; missing=1; fi
+          done
+          exit $missing
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli
+          path: ${{ runner.temp }}/cli
+      - name: Rust and the Tauri CLI's version
+        id: tauri
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          pin=$(cargo metadata --no-deps --format-version 1 --manifest-path app/Cargo.toml | jq -r '.metadata["tauri-cli"].version')
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: ~/.cargo/bin/cargo-tauri
+          key: tauri-cli-${{ steps.tauri.outputs.pin }}-macos
+      - if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        env:
+          PIN: ${{ steps.tauri.outputs.pin }}
+        run: cargo install tauri-cli --version "$PIN" --locked
+      - name: The .dmg
+        working-directory: app
+        env:
+          SPIFFA_VERSION: ${{ inputs.version }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_PRIVATE_KEY: ${{ secrets.APPLE_API_PRIVATE_KEY }}
+        run: bash tools/bundle.sh macos --with-cli "$RUNNER_TEMP/cli"
+      - name: The .dmg, installed and tried
+        working-directory: app
+        env:
+          SPIFFA_VERSION: ${{ inputs.version }}
+          OUT_DIR: ${{ runner.temp }}/smoke
+        run: bash tools/smoke.sh macos "target/universal-apple-darwin/release/bundle/dmg/Spiffa_${SPIFFA_VERSION}_universal.dmg"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-macos
+          path: app/target/universal-apple-darwin/release/bundle/dmg/Spiffa_${{ inputs.version }}_universal.dmg
+          if-no-files-found: error
+          retention-days: 7
+      - if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-macos
+          path: ${{ runner.temp }}/smoke
+          retention-days: 7
+
+  # The installer, unsigned, with spiffa.exe in it.
+  app-windows:
+    name: The Windows installer
+    needs: [preflight, page, test]
+    runs-on: windows-2025
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cli
+          path: ${{ runner.temp }}/dist
+      - name: Its spiffa.exe alone
+        run: mkdir -p "$RUNNER_TEMP/cli" && cp "$RUNNER_TEMP/dist/spiffa-windows-amd64.exe" "$RUNNER_TEMP/cli/spiffa.exe"
+      - name: The Tauri CLI's version
+        id: tauri
+        run: |
+          pin=$(cargo metadata --no-deps --format-version 1 --manifest-path app/Cargo.toml | jq -r '.metadata["tauri-cli"].version')
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: ~/.cargo/bin/cargo-tauri.exe
+          key: tauri-cli-${{ steps.tauri.outputs.pin }}-windows
+      - if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        env:
+          PIN: ${{ steps.tauri.outputs.pin }}
+        run: cargo install tauri-cli --version "$PIN" --locked
+      - name: The installer
+        working-directory: app
+        env:
+          SPIFFA_VERSION: ${{ inputs.version }}
+        run: cargo metadata --locked --format-version 1 > /dev/null && cargo fmt --all --check && bash tools/bundle.sh windows --with-cli "$RUNNER_TEMP/cli"
+      - name: The installer, installed and tried
+        working-directory: app
+        env:
+          SPIFFA_VERSION: ${{ inputs.version }}
+          OUT_DIR: ${{ runner.temp }}/smoke
+        run: bash tools/smoke.sh windows "target/release/bundle/nsis/Spiffa_${SPIFFA_VERSION}_x64-setup.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-windows
+          path: app/target/release/bundle/nsis/Spiffa_${{ inputs.version }}_x64-setup.exe
+          if-no-files-found: error
+          retention-days: 7
+      - if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-windows
+          path: ${{ runner.temp }}/smoke
+          retention-days: 7
+
+  # The draft, with the files of this commit: the installer and SHA256SUMS, and the .dmg with macos; with draft off, then
+  # the release, on which GitHub makes the tag. It runs when app-macos passed or, without macos, was left out.
+  release:
+    name: The draft, or the release
+    needs: [preflight, page, test, app-macos, app-windows]
+    if: ${{ !cancelled() && needs.app-windows.result == 'success' && (needs.app-macos.result == 'success' || !inputs.macos && needs.app-macos.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: app-*
+          path: dist/release
+          merge-multiple: true
+      - run: cd dist/release && sha256sum -- Spiffa_* > SHA256SUMS
+      - name: Which files
+        run: |
+          macos=
+          if [ "$RELEASE_MACOS" = true ]; then macos=--macos; fi
+          echo "MACOS_FLAG=$macos" >> "$GITHUB_ENV"
+      - run: go run ./tools/release verify --version "$RELEASE_VERSION" ${MACOS_FLAG:+"$MACOS_FLAG"} --dir dist/release
+      - id: draft
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          url=$(go run ./tools/release draft --version "$RELEASE_VERSION" ${MACOS_FLAG:+"$MACOS_FLAG"} --commit "$GITHUB_SHA" --dir dist/release)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - id: publish
+        if: ${{ inputs.draft == false }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          url=$(go run ./tools/release publish --version "$RELEASE_VERSION" ${MACOS_FLAG:+"$MACOS_FLAG"} --commit "$GITHUB_SHA")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Summary
+        env:
+          DRAFT: ${{ steps.draft.outputs.url }}
+          RELEASED: ${{ steps.publish.outputs.url }}
+        run: |
+          if [ -n "$RELEASED" ]; then echo "Released Spiffa $RELEASE_VERSION: $RELEASED"; else echo "Draft of Spiffa $RELEASE_VERSION: $DRAFT"; fi >> "$GITHUB_STEP_SUMMARY"

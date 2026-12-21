@@ -1,0 +1,221 @@
+/* Tailwind input: HeroUI's styles, its theme tokens, and Spiffa's diff drawn with them. */
+/* classes come from the page's source only, not from the docs, README or CLI */
+@import "tailwindcss" source("../src");
+@import "@heroui/styles";
+@import "./theme.css";
+
+:root {
+  /* heroui.com's docs sidebar width */
+  --panel-w: 16.5rem;
+  --spiffa-topbar-h: 3.5rem;
+  /* written by the banners stack while it shows; file headers stick under the header and the banners */
+  --spiffa-banners-h: 0px;
+  --spiffa-sticky-h: calc(var(--spiffa-topbar-h) + var(--spiffa-banners-h));
+  /* syntax colours from Tailwind's palette, as heroui.com's code blocks; status colours keep their meaning */
+  --code-keyword: var(--color-pink-700);
+  --code-string: var(--color-sky-700);
+  --code-name: var(--color-violet-700);
+  --code-punct: var(--color-zinc-600);
+}
+:is(.dark, [data-theme="dark"]) {
+  --code-keyword: var(--color-pink-300);
+  --code-string: var(--color-sky-300);
+  --code-name: var(--color-violet-300);
+  --code-punct: var(--color-zinc-400);
+}
+
+@layer base {
+  html {
+    /* the header controls stay put when a tab is shorter than the screen */
+    scrollbar-gutter: stable;
+  }
+}
+
+/* The review list's column, centred on a whole pixel (like mx-auto with max-w-5xl): at a half-pixel offset,
+   which an odd scrollbar gutter gives, the table's white cells show faint seams between them. */
+.list-column {
+  max-width: var(--container-5xl);
+  margin-inline-start: max(0px, round(down, (100% - var(--container-5xl)) / 2, 1px));
+}
+
+/* The diff: a fixed-layout table whose long lines wrap, so it never grows wider than its card. */
+.diff {
+  @apply w-full table-fixed border-collapse font-mono text-code;
+  tab-size: 4;
+}
+.diff col.ln {
+  width: 3.5rem;
+}
+/* as wide as the 24 px "+" over it */
+.diff col.mk {
+  width: 1.75rem;
+}
+.diff td {
+  @apply p-0 align-top;
+}
+.diff td.num {
+  @apply px-2 text-end text-xs/5 text-muted tabular-nums select-none;
+}
+.diff tr[data-i] td.num {
+  @apply cursor-pointer hover:text-foreground;
+}
+.diff tr.nocomment td.num {
+  @apply cursor-default hover:text-muted;
+}
+.diff td.mark {
+  @apply text-center select-none;
+}
+.diff td.code {
+  @apply pe-4 whitespace-pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff tr.insert td.code,
+.diff tr.insert td.mark {
+  @apply bg-success-soft;
+}
+.diff tr.insert td.num {
+  @apply bg-success-soft-hover;
+}
+.diff tr.insert td.mark {
+  @apply text-success;
+}
+.diff tr.delete td.code,
+.diff tr.delete td.mark {
+  @apply bg-danger-soft;
+}
+.diff tr.delete td.num {
+  @apply bg-danger-soft-hover;
+}
+.diff tr.delete td.mark {
+  @apply text-danger;
+}
+/* in dark the danger tint reads heavier than the success one, so deleted lines take the added lines' strength */
+:is(.dark, [data-theme="dark"]) .diff tr.delete td.code,
+:is(.dark, [data-theme="dark"]) .diff tr.delete td.mark {
+  @apply bg-danger/12;
+}
+:is(.dark, [data-theme="dark"]) .diff tr.delete td.num {
+  @apply bg-danger/16;
+}
+.diff tr.hunk > td {
+  @apply bg-surface-secondary py-1 text-xs text-muted;
+}
+/* as specific as the tint rules above, and after them, so a selected added or deleted line shows as selected */
+.diff tr.selected td.num,
+.diff tr.selected td.mark,
+.diff tr.selected td.code {
+  @apply bg-accent-soft;
+}
+.diff tr.selected > td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.diff tr[data-i] {
+  scroll-margin-block: calc(var(--spiffa-sticky-h) + 3.5rem) 1rem;
+}
+.diff tr[data-i]:focus-visible {
+  @apply outline-2 -outline-offset-2 outline-focus;
+}
+.diff tr.threads > td {
+  @apply px-3 py-2 font-sans whitespace-normal;
+}
+.file-placeholder {
+  min-height: calc(var(--rows) * 1.25rem);
+}
+.diff-body {
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--rows) * 1.25rem);
+}
+.diff-chunk {
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(var(--rows) * 1.25rem);
+}
+.add-comment {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* highlight.js classes on the code colours above; unclassed code is the foreground, as on heroui.com */
+.hljs-keyword,
+.hljs-doctag,
+.hljs-literal,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword {
+  color: var(--code-keyword);
+}
+.hljs-string,
+.hljs-char,
+.hljs-regexp,
+.hljs-number,
+.hljs-symbol,
+.hljs-link {
+  color: var(--code-string);
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_,
+.hljs-type,
+.hljs-built_in,
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-section,
+.hljs-selector-class,
+.hljs-selector-id {
+  color: var(--code-name);
+}
+.hljs-punctuation,
+.hljs-operator,
+.hljs-tag,
+.hljs-meta {
+  color: var(--code-punct);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-addition {
+  color: var(--success);
+}
+.hljs-deletion {
+  color: var(--danger);
+}
+.hljs-strong {
+  font-weight: 600;
+}
+.hljs-link {
+  text-decoration: underline;
+}
+
+/* a Drawer's X stays above what scrolls under it: HeroUI draws it before the body, which would cover it and take its
+   taps (ThreadSide.jsx, a note on the phone) */
+.drawer__close-trigger {
+  z-index: 1;
+}
+
+/* a verdict given, on its control (Verdict.jsx, ui-spec.md section 13): HeroUI's soft status colours, as the Status
+   Chip's, in place of the button's own */
+.button.verdict-approved {
+  --button-bg: var(--success-soft);
+  --button-bg-hover: var(--success-soft-hover);
+  --button-bg-pressed: var(--success-soft-hover);
+  --button-fg: var(--success-soft-foreground);
+}
+.button.verdict-changes {
+  --button-bg: var(--warning-soft);
+  --button-bg-hover: var(--warning-soft-hover);
+  --button-bg-pressed: var(--warning-soft-hover);
+  --button-fg: var(--warning-soft-foreground);
+}
+.button.verdict-declined {
+  --button-bg: var(--danger-soft);
+  --button-bg-hover: var(--danger-soft-hover);
+  --button-bg-pressed: var(--danger-soft-hover);
+  --button-fg: var(--danger-soft-foreground);
+}

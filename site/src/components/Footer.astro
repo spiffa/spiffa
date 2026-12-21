@@ -1,0 +1,27 @@
+---
+// Starlight's own footer (the edit link and the previous and next pages), then one line: the version this checkout
+// builds, the author, the repository and the licence.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { settings, title } from "virtual:spiffa/settings";
+import meta from "../generated/meta.json";
+---
+
+<Default><slot /></Default>
+<p class="spiffa-credits">
+  {title} {meta.version} · by <a href={settings.author.url}>{settings.author.name}</a> · <a href={settings.repo}>GitHub</a> · <a href={`${settings.repo}/blob/main/LICENSE`}>Apache 2.0</a>
+</p>
+
+<style>
+  .spiffa-credits {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  .spiffa-credits a {
+    color: inherit;
+  }
+  .spiffa-credits a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

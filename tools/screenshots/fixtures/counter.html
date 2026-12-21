@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- The reel's test page (reel.test.mjs): a canvas filling the window that draws, in every requestAnimationFrame, the
+     number of film frames its clock has moved since the page loaded, as the media fixtures carry theirs
+     (derive/testfixtures/media-fixtures.mjs): 8 black or white blocks across its top 40 rows, the most significant bit
+     on the left, white a 1, the rest grey. A frame is 1/fps s, fps the ?fps= of its address (30 when not given), and
+     the number is modulo 256. With ?gl in its address it draws them with WebGL, as a 3D viewer draws. The page also
+     keeps the points of its clicks in window.clicks. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>counter</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #808080;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const fps = Number(params.get("fps")) || 30;
+      // A held clock stands still while the page loads, so the page starts on a film frame's boundary. An animation
+      // frame comes every 16 ms of the clock, up to 15 ms before the film frame's end: rounding takes it to that frame.
+      const start = performance.now();
+      const canvas = document.querySelector("canvas");
+      // a rectangle [x, y, width, height] from the top left, in a colour of 0 to 1
+      let fill;
+      if (params.has("gl")) {
+        const gl = canvas.getContext("webgl2");
+        gl.enable(gl.SCISSOR_TEST);
+        fill = ([x, y, w, h], v) => {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.scissor(x, canvas.height - y - h, w, h);
+          gl.clearColor(v, v, v, 1);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+        };
+      } else {
+        const ctx = canvas.getContext("2d");
+        fill = ([x, y, w, h], v) => {
+          ctx.fillStyle = `rgb(${v * 255}, ${v * 255}, ${v * 255})`;
+          ctx.fillRect(x, y, w, h);
+        };
+      }
+      window.clicks = [];
+      addEventListener("click", (e) => window.clicks.push([e.clientX, e.clientY]));
+      function draw() {
+        if (canvas.width !== innerWidth || canvas.height !== innerHeight) Object.assign(canvas, { width: innerWidth, height: innerHeight });
+        const n = Math.round(((performance.now() - start) * fps) / 1000) % 256;
+        fill([0, 0, canvas.width, canvas.height], 128 / 255);
+        for (let bit = 0; bit < 8; bit++) {
+          const x = Math.round((bit * canvas.width) / 8);
+          fill([x, 0, Math.round(((bit + 1) * canvas.width) / 8) - x, 40], (n >> (7 - bit)) & 1);
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    </script>
+  </body>
+</html>

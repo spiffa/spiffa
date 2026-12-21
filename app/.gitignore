@@ -1,0 +1,8 @@
+node_modules/
+target/
+src-tauri/gen/
+src-tauri/cli/
+src-tauri/binaries/
+# the app's icons are source, unlike the pictures the top folder's "*.png" rule hides
+!src-tauri/icons/*.png
+!src-tauri/icons/tray/*.png

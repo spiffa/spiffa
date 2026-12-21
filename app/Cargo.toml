@@ -1,0 +1,19 @@
+[workspace]
+members = ["core", "src-tauri"]
+resolver = "2"
+
+# The Tauri CLI (the crate tauri-cli, run as cargo tauri) that builds the app:
+# the one pin: the release workflow installs it, and app/tools/win-build.sh
+# checks that `cargo tauri --version` is it. Its major.minor stays the tauri
+# crate's in Cargo.lock.
+[workspace.metadata.tauri-cli]
+version = "2.12.6"
+
+# Smaller release binary (Tauri's "App size" guide). Cargo reads profiles only
+# from the workspace root.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

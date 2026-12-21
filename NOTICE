@@ -1,0 +1,12 @@
+Spiffa
+Copyright 2026 Timo Korkalainen
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+internal/textmatch/search.go is a port of approx-string-match 2.0.3
+(https://github.com/robertknight/approx-string-match-js),
+Copyright (c) 2020 Robert Knight, under the MIT License, whose text is in
+that file.
+
+THIRD_PARTY.md lists the third-party software Spiffa depends on and its
+licences.

@@ -1,0 +1,16 @@
+[package]
+name = "spiffa-app-core"
+# the release version is the Makefile's VERSION, given to tauri build by --config
+version = "0.0.0"
+description = "The desktop app's logic that needs no window: tested on any system"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Timo Korkalainen <timo@timokorkalainen.net>"]
+repository = "https://github.com/spiffa/spiffa"
+homepage = "https://spiffa.github.io/"
+publish = false
+
+[dependencies]
+httparse = "1.10"
+serde_json = "1"
+url = "2.5"

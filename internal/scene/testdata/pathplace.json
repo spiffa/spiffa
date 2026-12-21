@@ -1,0 +1,410 @@
+{
+ "about": "The path rules of a scene draw list, shared by internal/scene (Go) and the page's drawlist.js (JS): each case names a draw list below, and every number must agree to within the tolerance. The straight path gives no distances: they are its length on the ground from its first point; the bent one gives its own, and the slope shows that the length is measured on the ground. Heights are an n x n grid, index ix*n+iz, at x = (ix/(n-1) - 0.5)*size and z likewise, read bilinearly and clamped to the grid's edge.",
+ "tolerance": 1e-09,
+ "drawLists": {
+  "straight": {
+   "format": "spiffa-scene/3",
+   "scene": "test-straight",
+   "seed": 7,
+   "colors": [],
+   "water": [],
+   "path": {
+    "points": [
+     [
+      0,
+      0,
+      -50
+     ],
+     [
+      0,
+      0,
+      -25
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      25
+     ],
+     [
+      0,
+      0,
+      50
+     ]
+    ],
+    "width": 4
+   },
+   "size": 120,
+   "n": 3,
+   "heights": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "props": []
+  },
+  "bent": {
+   "format": "spiffa-scene/3",
+   "scene": "test-bent",
+   "seed": 7,
+   "request": {
+    "corner": "test-bent",
+    "seed": 7
+   },
+   "path": {
+    "points": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      40
+     ],
+     [
+      30,
+      9,
+      40
+     ]
+    ],
+    "distances": [
+     0,
+     41,
+     71
+    ],
+    "width": 4
+   },
+   "size": 200,
+   "n": 2,
+   "heights": [
+    9,
+    9,
+    9,
+    9
+   ],
+   "props": []
+  },
+  "slope": {
+   "format": "spiffa-scene/3",
+   "scene": "test-slope",
+   "path": {
+    "points": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      4
+     ],
+     [
+      0,
+      3,
+      10
+     ]
+    ],
+    "width": 0
+   },
+   "size": 40,
+   "n": 2,
+   "heights": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "props": []
+  }
+ },
+ "distances": [
+  {
+   "case": "none given: the length on the ground from the first point",
+   "drawList": "straight",
+   "want": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ]
+  },
+  {
+   "case": "as the file gives them",
+   "drawList": "bent",
+   "want": [
+    0,
+    41,
+    71
+   ]
+  },
+  {
+   "case": "measured on the ground, not up the slope",
+   "drawList": "slope",
+   "want": [
+    0,
+    4,
+    10
+   ]
+  }
+ ],
+ "pathPlace": [
+  {
+   "case": "x = +3 is left of a path along +z; fromEdge = 3 - width/2",
+   "drawList": "straight",
+   "at": [
+    3,
+    0.5,
+    10
+   ],
+   "want": {
+    "along": 60,
+    "side": "left",
+    "fromEdge": 1,
+    "above": 0.5
+   }
+  },
+  {
+   "case": "x = -3 is right",
+   "drawList": "straight",
+   "at": [
+    -3,
+    0,
+    10
+   ],
+   "want": {
+    "along": 60,
+    "side": "right",
+    "fromEdge": 1,
+    "above": 0
+   }
+  },
+  {
+   "case": "on the centre line is right, as the first notes placed it",
+   "drawList": "straight",
+   "at": [
+    0,
+    0,
+    10
+   ],
+   "want": {
+    "along": 60,
+    "side": "right",
+    "fromEdge": -2,
+    "above": 0
+   }
+  },
+  {
+   "case": "before the start the nearest point is the first",
+   "drawList": "straight",
+   "at": [
+    1,
+    0,
+    -60
+   ],
+   "want": {
+    "along": 0,
+    "side": "left",
+    "fromEdge": 8.04987562112089,
+    "above": 0
+   }
+  },
+  {
+   "case": "past the end the nearest point is the last",
+   "drawList": "straight",
+   "at": [
+    -5,
+    1,
+    75
+   ],
+   "want": {
+    "along": 100,
+    "side": "right",
+    "fromEdge": 23.495097567963924,
+    "above": 1
+   }
+  },
+  {
+   "case": "on a climbing path above is from the path's own height",
+   "drawList": "bent",
+   "at": [
+    2,
+    5,
+    20
+   ],
+   "want": {
+    "along": 20.5,
+    "side": "left",
+    "fromEdge": 0,
+    "above": 0.5
+   }
+  },
+  {
+   "case": "after the left turn the path runs +x, and +z is its right",
+   "drawList": "bent",
+   "at": [
+    10,
+    9,
+    45
+   ],
+   "want": {
+    "along": 51,
+    "side": "right",
+    "fromEdge": 3,
+    "above": 0
+   }
+  },
+  {
+   "case": "inside the turn, as near to both segments: the first segment wins, as the first notes placed it",
+   "drawList": "bent",
+   "at": [
+    5,
+    9,
+    35
+   ],
+   "want": {
+    "along": 35.875,
+    "side": "left",
+    "fromEdge": 3,
+    "above": 1.125
+   }
+  },
+  {
+   "case": "outside the turn the corner itself is the nearest point",
+   "drawList": "bent",
+   "at": [
+    -3,
+    9,
+    43
+   ],
+   "want": {
+    "along": 41,
+    "side": "right",
+    "fromEdge": 2.2426406871192848,
+    "above": 0
+   }
+  }
+ ],
+ "pointAt": [
+  {
+   "case": "left of a path along +z is +x; y is the ground there",
+   "drawList": "straight",
+   "along": 80,
+   "side": "left",
+   "fromEdge": 4,
+   "want": [
+    6,
+    4.8500000000000005,
+    30
+   ]
+  },
+  {
+   "case": "right is -x",
+   "drawList": "straight",
+   "along": 80,
+   "side": "right",
+   "fromEdge": 4,
+   "want": [
+    -6,
+    4.2,
+    30
+   ]
+  },
+  {
+   "case": "a distance past the end is the end",
+   "drawList": "straight",
+   "along": 130,
+   "side": "left",
+   "fromEdge": 0,
+   "want": [
+    2,
+    4.961111111111112,
+    50
+   ]
+  },
+  {
+   "case": "after the left turn right is +z",
+   "drawList": "bent",
+   "along": 51,
+   "side": "right",
+   "fromEdge": 3,
+   "want": [
+    10,
+    9,
+    45
+   ]
+  },
+  {
+   "case": "on the edge of a climbing segment",
+   "drawList": "bent",
+   "along": 20.5,
+   "side": "left",
+   "fromEdge": 0,
+   "want": [
+    2,
+    9,
+    20
+   ]
+  }
+ ],
+ "heightAt": [
+  {
+   "case": "a grid point",
+   "drawList": "straight",
+   "at": [
+    0,
+    0
+   ],
+   "want": 4
+  },
+  {
+   "case": "bilinear: a cell's centre is the mean of its four corners",
+   "drawList": "straight",
+   "at": [
+    30,
+    30
+   ],
+   "want": 6.25
+  },
+  {
+   "case": "on a grid line",
+   "drawList": "straight",
+   "at": [
+    30,
+    0
+   ],
+   "want": 5.5
+  },
+  {
+   "case": "outside the grid: its edge",
+   "drawList": "straight",
+   "at": [
+    -100,
+    0
+   ],
+   "want": 1
+  },
+  {
+   "case": "the far corner",
+   "drawList": "straight",
+   "at": [
+    60,
+    60
+   ],
+   "want": 9
+  }
+ ]
+}

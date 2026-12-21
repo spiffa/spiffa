@@ -1,0 +1,747 @@
+[
+ {
+  "name": "exact, once",
+  "text": "the quick brown fox jumps over the lazy dog",
+  "pattern": "brown fox",
+  "maxErrors": 0,
+  "matches": [
+   {
+    "start": 10,
+    "end": 19,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "exact, twice",
+  "text": "the plan and the plan again",
+  "pattern": "the plan",
+  "maxErrors": 0,
+  "matches": [
+   {
+    "start": 0,
+    "end": 8,
+    "errors": 0
+   },
+   {
+    "start": 13,
+    "end": 21,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "exact, overlapping",
+  "text": "aaaaaa",
+  "pattern": "aaa",
+  "maxErrors": 0,
+  "matches": [
+   {
+    "start": 0,
+    "end": 3,
+    "errors": 0
+   },
+   {
+    "start": 1,
+    "end": 4,
+    "errors": 0
+   },
+   {
+    "start": 2,
+    "end": 5,
+    "errors": 0
+   },
+   {
+    "start": 3,
+    "end": 6,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "exact with errors allowed",
+  "text": "the quick brown fox",
+  "pattern": "brown",
+  "maxErrors": 2,
+  "matches": [
+   {
+    "start": 10,
+    "end": 15,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "one substitution",
+  "text": "the quick brown fox",
+  "pattern": "brawn fox",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 10,
+    "end": 19,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "one insertion",
+  "text": "the quick brown fox",
+  "pattern": "brownn fox",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 10,
+    "end": 19,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "one deletion",
+  "text": "the quick brown fox",
+  "pattern": "brwn fox",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 10,
+    "end": 19,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "two errors",
+  "text": "a passage about the data model of the review",
+  "pattern": "pasage abot",
+  "maxErrors": 2,
+  "matches": [
+   {
+    "start": 2,
+    "end": 13,
+    "errors": 2
+   },
+   {
+    "start": 2,
+    "end": 14,
+    "errors": 2
+   },
+   {
+    "start": 2,
+    "end": 15,
+    "errors": 2
+   }
+  ]
+ },
+ {
+  "name": "three errors",
+  "text": "a passage about the data model of the review",
+  "pattern": "the dta modl of te",
+  "maxErrors": 3,
+  "matches": [
+   {
+    "start": 16,
+    "end": 35,
+    "errors": 3
+   },
+   {
+    "start": 16,
+    "end": 36,
+    "errors": 3
+   },
+   {
+    "start": 16,
+    "end": 37,
+    "errors": 3
+   }
+  ]
+ },
+ {
+  "name": "four errors",
+  "text": "notes are carried over from one version to the next",
+  "pattern": "note are caried ovr fom",
+  "maxErrors": 4,
+  "matches": [
+   {
+    "start": 0,
+    "end": 27,
+    "errors": 4
+   }
+  ]
+ },
+ {
+  "name": "five errors",
+  "text": "notes are carried over from one version to the next",
+  "pattern": "noes ar caried ovr frm",
+  "maxErrors": 5,
+  "matches": [
+   {
+    "start": 0,
+    "end": 25,
+    "errors": 5
+   },
+   {
+    "start": 0,
+    "end": 26,
+    "errors": 5
+   },
+   {
+    "start": 0,
+    "end": 27,
+    "errors": 5
+   }
+  ]
+ },
+ {
+  "name": "fewer errors allowed than needed",
+  "text": "the quick brown fox",
+  "pattern": "brxwn fxx",
+  "maxErrors": 1,
+  "matches": []
+ },
+ {
+  "name": "no match",
+  "text": "the quick brown fox",
+  "pattern": "zebra",
+  "maxErrors": 1,
+  "matches": []
+ },
+ {
+  "name": "no match in an empty text",
+  "text": "",
+  "pattern": "zebra",
+  "maxErrors": 2,
+  "matches": []
+ },
+ {
+  "name": "max errors over the pattern",
+  "text": "abc",
+  "pattern": "xyz",
+  "maxErrors": 10,
+  "matches": [
+   {
+    "start": 0,
+    "end": 1,
+    "errors": 3
+   },
+   {
+    "start": 0,
+    "end": 2,
+    "errors": 3
+   },
+   {
+    "start": 0,
+    "end": 3,
+    "errors": 3
+   }
+  ]
+ },
+ {
+  "name": "Finnish, exact",
+  "text": "Kilpailu ajettiin SM:ssä ja järvi jäätyi yöllä.",
+  "pattern": "SM:ssä ja järvi",
+  "maxErrors": 0,
+  "matches": [
+   {
+    "start": 18,
+    "end": 33,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "Finnish, a vowel changed",
+  "text": "Kilpailu ajettiin SM:ssä ja järvi jäätyi yöllä.",
+  "pattern": "SM:ssa ja jarvi",
+  "maxErrors": 2,
+  "matches": [
+   {
+    "start": 18,
+    "end": 33,
+    "errors": 2
+   }
+  ]
+ },
+ {
+  "name": "Finnish, ä for a",
+  "text": "äiti ääni öljy",
+  "pattern": "aiti",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 0,
+    "end": 4,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "emoji, exact",
+  "text": "the hat 🎩 is red 🔥 today",
+  "pattern": "🎩 is red 🔥",
+  "maxErrors": 0,
+  "matches": [
+   {
+    "start": 8,
+    "end": 18,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "emoji substituted for another",
+  "text": "the hat 🎩 is red 🔥 today",
+  "pattern": "🎩 is red 🌲",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 8,
+    "end": 17,
+    "errors": 1
+   },
+   {
+    "start": 8,
+    "end": 18,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "emoji with a skin tone",
+  "text": "well done 👍🏽 crew",
+  "pattern": "done 👍 crew",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 5,
+    "end": 17,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "emoji deleted",
+  "text": "coffee ☕ break now",
+  "pattern": "coffee  break",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 0,
+    "end": 14,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "repeated letters",
+  "text": "mississippi mississippi",
+  "pattern": "issip",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 4,
+    "end": 9,
+    "errors": 0
+   },
+   {
+    "start": 16,
+    "end": 21,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "ties at the lowest errors",
+  "text": "abcXdef abcYdef",
+  "pattern": "abcZdef",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 0,
+    "end": 7,
+    "errors": 1
+   },
+   {
+    "start": 8,
+    "end": 15,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "pattern of 31, exact",
+  "text": "äiti quote metsä 🚗 öljy quote ränni data 🎩 järvi ränni 🔥 quote länsi länsi yö yö quote äiti kivi tie tie model plan yö pölkky model ränni koivu 🎩 🔥 🌲 tie tie metsä passage kuusi pölkky yö SM:ssä länsi yö koivu pölkky 🔥 passage metsä model yö 🔥 the 🌲 äiti review the passage pölkky ääni metsä 👍🏽 kivi review pölkky note model plan tie metsä länsi data plan sauna kivi öljy öljy koivu kivi 🔥 quote sauna model yö länsi tie 🌲 model koiv",
+  "pattern": "yö koivu pölkky 🔥 passage metsä",
+  "maxErrors": 7,
+  "matches": [
+   {
+    "start": 201,
+    "end": 232,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 31, 3 errors",
+  "text": "koivu äiti quote model note review model koivu ääni kivi quote passage ränni järvi note yö ränni yö 🚗 metsä kuusi pölkky the pölkky passage review koivu tie metsä sauna koivu ränni note data model rev yö koivu pölkky 🔥 pxssage metsä plan tie tie koivu 🎩 model model äiti länsi järvi model sauna quote pölkky yö review the yö äiti review ränni review 👍🏽 tie model data ääni öljy SM:ssä koivu data länsi 🎩 länsi länsi tie ränni länsi p",
+  "pattern": "yö koivu pölkky 🔥 passage metsä",
+  "maxErrors": 7,
+  "matches": [
+   {
+    "start": 201,
+    "end": 232,
+    "errors": 1
+   }
+  ]
+ },
+ {
+  "name": "pattern of 32, exact",
+  "text": "koivu tie note ☕ äiti ääni länsi the 🔥 the tie pölkky passage yö note länsi passage the review model öljy järvi the yö sauna ränni ☕ plan kuusi länsi note kuusi metsä sauna review kivi metsä 🔥 👍🏽 ☕ lä 👍🏽 länsi järvi äiti the ääni dat review ränni yö model model kuusi koivu kuusi kivi kuusi pölkky öljy kuusi the 👍🏽 plan review 🌲 SM:ssä kuusi data review tie the tie pölkky metsä kuusi yö 🌲 ääni quote äiti äiti quote ränni data quote",
+  "pattern": "👍🏽 länsi järvi äiti the ääni dat",
+  "maxErrors": 8,
+  "matches": [
+   {
+    "start": 201,
+    "end": 233,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 32, 4 errors",
+  "text": "sauna model quote note kuusi öljy passage passage SM:ssä metsä äiti SM:ssä koivu kuusi SM:ssä metsä äiti järvi järvi metsä SM:ssä yö koivu öljy quote ränni ränni metsä plan länsi yö tie ränni öljy län 👍🏽 läqnsi jävi xiti the ääxi dat pölkky SM:ssä SM:ssä note yö öljy kuusi kivi 🎩 yö review quote quote ränni järvi model länsi kivi öljy the 🔥 the 🔥 metsä 🚗 kivi data ☕ plan plan the quote äiti note järvi kuusi review kuusi model äiti",
+  "pattern": "👍🏽 länsi järvi äiti the ääni dat",
+  "maxErrors": 8,
+  "matches": [
+   {
+    "start": 201,
+    "end": 233,
+    "errors": 4
+   }
+  ]
+ },
+ {
+  "name": "pattern of 33, exact",
+  "text": "öljy SM:ssä sauna review öljy ränni koivu kuusi kuusi review tie tie pölkky ääni pölkky the kivi ääni koivu note sauna 🔥 the pölkky yö sauna quote metsä öljy kuusi plan model tie review SM:ssä data ki öljy ääni kuusi kuusi ränni SM:ss review ☕ öljy länsi äiti pölkky pölkky metsä yö note tie 👍🏽 passage järvi äiti passage note quote quote 🚗 data kivi äiti koivu metsä koivu äiti kuusi SM:ssä quote quote data länsi note quote äiti pass",
+  "pattern": "öljy ääni kuusi kuusi ränni SM:ss",
+  "maxErrors": 8,
+  "matches": [
+   {
+    "start": 201,
+    "end": 234,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 33, 4 errors",
+  "text": "öljy quote 👍🏽 ränni SM:ssä pölkky data review äiti öljy länsi koivu passage koivu model review passage sauna länsi review länsi kivi 👍🏽 järvi koivu sauna tie tie länsi kuusi tie koivu äiti model kivi öljyxäxni kuusi kuus räqnni SM:ss 🎩 model ☕ yö metsä model yö järvi SM:ssä kivi review koivu review the kuusi the tie passage passage the kivi the äiti länsi yö järvi öljy tie kuusi öljy pölkky järvi the quote öljy koivu koivu model s",
+  "pattern": "öljy ääni kuusi kuusi ränni SM:ss",
+  "maxErrors": 8,
+  "matches": [
+   {
+    "start": 200,
+    "end": 233,
+    "errors": 4
+   }
+  ]
+ },
+ {
+  "name": "pattern of 64, exact",
+  "text": "ääni 🚗 metsä review sauna the koivu ränni metsä äiti SM:ssä länsi passage länsi kuusi tie äiti ääni kivi ääni data ☕ ääni kuusi passage review länsi länsi 👍🏽 ☕ plan ääni the quote länsi tie ränni tie öljy SM:ssä ääni ränni data kuusi note the note yö 🚗 kuusi revie review the passage 👍🏽 kuusi model äiti kivi kivi yö pölkky pölkky kivi koivu järvi review kivi plan sauna data 👍🏽 äiti kivi koivu 🌲 järvi plan plan öljy öljy ränni sauna the SM:ssä ränni pölkky model",
+  "pattern": "öljy SM:ssä ääni ränni data kuusi note the note yö 🚗 kuusi revie",
+  "maxErrors": 16,
+  "matches": [
+   {
+    "start": 200,
+    "end": 264,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 64, 5 errors",
+  "text": "SM:ssä ääni data äiti SM:ssä ränni data data ääni 🚗 sauna pölkky kuusi pölkky note koivu länsi 🔥 tie öljy äiti metsä data kuusi metsä kivi ränni tie äiti quote metsä quote model quote quote kuusi pölk öljy SM:ssä äänixränni datakuqusi note the noqte yö 🚗 kuusi rxvie järvi model järvi koivu ☕ kuusi data metsä länsi tie ränni yö quote öljy koivu öljy passage pölkky järvi länsi quote tie 🔥 data kivi metsä 🌲 data SM:ssä the the öljy ränni the öljy passage koivu kuusi",
+  "pattern": "öljy SM:ssä ääni ränni data kuusi note the note yö 🚗 kuusi revie",
+  "maxErrors": 16,
+  "matches": [
+   {
+    "start": 201,
+    "end": 266,
+    "errors": 5
+   }
+  ]
+ },
+ {
+  "name": "pattern of 200, exact",
+  "text": "pölkky tie järvi the metsä the data data koivu passage sauna tie sauna SM:ssä koivu ääni pölkky pölkky data öljy passage review tie tie yö ☕ järvi note SM:ssä öljy järvi öljy model 👍🏽 ☕ koivu the quot plan SM:ssä note data ränni tie metsä järvi plan note note model pölkky the data järvi data kivi länsi länsi tie plan 🔥 äiti kuusi järvi ääni yö plan passage äiti review quote plan yö metsä äiti 🚗 dat öljy ääni ääni öljy yö tie järvi öljy kuusi passage sauna tie 👍🏽 koivu öljy yö kuusi model review äiti sauna ränni järvi koivu yö the quote kivi öljy 🎩 äiti passage ränni passage ☕ SM:ssä järvi ääni m",
+  "pattern": "plan SM:ssä note data ränni tie metsä järvi plan note note model pölkky the data järvi data kivi länsi länsi tie plan 🔥 äiti kuusi järvi ääni yö plan passage äiti review quote plan yö metsä äiti 🚗 dat",
+  "maxErrors": 50,
+  "matches": [
+   {
+    "start": 201,
+    "end": 401,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 200, 5 errors",
+  "text": "ääni data quote quote öljy SM:ssä plan järvi 👍🏽 metsä model SM:ssä kivi note kuusi länsi model model quote 🌲 👍🏽 länsi quote review järvi sauna sauna ääni model yö äiti kuusi koivu metsä passage kivi ä plan SM:ssä note data ränni tie metsä järvi plan note notemodel pölkky the data järvi data kivi länsi länsi tie plan 🔥 äiti kuuqsi järvi ääni yö plan passagx äiti review quoteq plan yö metsä äixi 🚗 dat äiti passage ääni note länsi tie note pölkky koivu passage ääni sauna the review review plan quote järvi ränni ääni SM:ssä kuusi ☕ plan kuusi koivu järvi plan yö review kivi tie koivu 👍🏽 yö länsi the",
+  "pattern": "plan SM:ssä note data ränni tie metsä järvi plan note note model pölkky the data järvi data kivi länsi länsi tie plan 🔥 äiti kuusi järvi ääni yö plan passage äiti review quote plan yö metsä äiti 🚗 dat",
+  "maxErrors": 50,
+  "matches": [
+   {
+    "start": 201,
+    "end": 402,
+    "errors": 5
+   }
+  ]
+ },
+ {
+  "name": "pattern of 2000, exact",
+  "text": "SM:ssä länsi sauna sauna järvi järvi koivu passage 🚗 tie SM:ssä data länsi data koivu 🔥 👍🏽 👍🏽 ☕ yö pölkky plan koivu koivu ääni note ääni tie model ääni järvi yö quote ränni note sauna the äiti sauna kuusi tie kivi koivu 🔥 model review plan järvi model äiti kuusi yö quote tie the review ääni pölkky plan öljy öljy passage tie SM:ssä yö quote järvi ☕ 🚗 tie 🚗 sauna SM:ssä ääni järvi kuusi review äiti tie pölkky metsä järvi yö ☕ kuusi ☕ model data 🎩 koivu kivi metsä tie sauna ränni quote metsä sauna model pölkky koivu 👍🏽 plan kivi metsä järvi 🌲 model 🌲 sauna tie quote öljy the ränni koivu the 🌲 model kivi äiti data länsi kivi the öljy yö 🎩 pölkky tie the ☕ kivi 🔥 länsi the pölkky länsi länsi note the plan data kivi plan review the quote ränni ränni model quote äiti äiti järvi the yö note pölkky passage 🚗 yö metsä plan kivi review tie yö model länsi review länsi järvi yö pölkky review koivu 🔥 passage plan the review passage metsä plan plan 🌲 🎩 sauna model yö 🔥 🚗 passage metsä kivi review quote kuusi review sauna model kivi 🔥 sauna kivi yö kivi tie note kuusi kivi yö plan yö öljy data SM:ssä quote note ☕ 🎩 metsä ääni quote model review the yö passage note koivu tie pölkky pölkky 👍🏽 metsä plan quote tie passage pölkky 🚗 länsi ränni länsi note passage kuusi kuusi passage review plan yö kuusi kuusi 🚗 metsä yö kuusi sauna plan plan passage pölkky quote passage quote note passage model koivu SM:ssä kuusi länsi yö äiti järvi model plan passage koivu passage quote länsi quote plan model tie 👍🏽 the kuusi yö model model järvi plan data kuusi passage passage review äiti kivi kivi ääni SM:ssä äiti kuusi pölkky kivi länsi quote öljy 🌲 review model quote tie 🎩 koivu note öljy länsi koivu quote kuusi 🎩 metsä ränni SM:ssä kuusi länsi the öljy review 🌲 sauna 🚗 länsi koivu review koivu pölkky yö kuusi the pölkky kivi kivi ääni passage koivu 👍🏽 öljy kivi kuusi ääni kivi yö yö model quote öljy länsi the sauna quote sauna sauna sauna ränni data note quote järvi sauna SM:ssä sauna 🎩 quote pla SM:ssä pölkky ränni ränni kivi sauna yö SM:ssä passage äiti SM:ssä sauna öljy SM:ssä kivi äiti öljy plan model kuusi note länsi plan the the kivi SM:ssä metsä koivu 🚗 järvi data 👍🏽 ränni kivi länsi sauna kivi ränni metsä data quote quote ääni metsä passage tie model sauna pölkky passage länsi kivi plan ränni äiti plan metsä SM:ssä 👍🏽 plan koivu model öljy länsi öljy metsä järvi the quote plan tie data passage järvi tie data kivi passage länsi quote passage kivi ☕ the metsä yö kuusi öljy data note model ränni review sauna koivu ääni öljy passage ääni SM:ssä äiti kivi quote the data kivi ränni järvi model metsä review koivu yö passage kivi sauna plan ääni yö äiti kivi passage öljy the metsä yö öljy pölkky passage länsi yö sauna quote model tie quote öljy kuusi quote model note öljy quote ränni plan ränni ääni pölkky quote model kuusi 🎩 länsi äiti ränni ääni passage tie kivi äiti ränni plan länsi plan plan note ränni quote kivi passage ränni yö data ränni äiti metsä model sauna plan note kivi passage ränni passage SM:ssä plan quote 👍🏽 kivi review tie kivi öljy kivi 🔥 sauna koivu review sauna yö SM:ssä metsä öljy 🎩 SM:ssä 👍🏽 koivu ränni öljy koivu kuusi the plan the data data plan quote note länsi pölkky ränni tie SM:ssä SM:ssä data äiti note järvi länsi 👍🏽 kivi järvi plan pölkky 🔥 quote model passage note yö quote metsä passage ☕ passage SM:ssä 🔥 note länsi tie koivu kivi tie data öljy passage sauna äiti plan metsä sauna ränni äiti yö model äiti note kuusi yö note äiti kuusi ääni öljy 🔥 kivi kivi quote tie koivu kuusi metsä SM:ssä the data the metsä kivi äiti plan koivu kuusi länsi the yö kivi koivu 🌲 yö yö kivi ääni sauna tie metsä kuusi äiti yö öljy ränni 👍🏽 ränni passage plan 👍🏽 pölkky kuusi öljy länsi kuusi kuusi öljy note ääni kuusi review tie the sauna 🔥 metsä plan järvi tie öljy länsi kivi model data data äiti sauna tie note koivu länsi koivu kuusi review länsi äiti metsä järvi ränni ☕ model 🎩 tie sauna model plan note plan ränni model note metsä the review 🎩 jä yö review SM:ssä metsä note länsi järvi plan äiti länsi data yö pölkky järvi pölkky tie öljy äiti passage metsä kuusi järvi quote länsi länsi plan länsi plan äiti koivu kuusi sauna metsä ränni sauna järvi metsä the äiti plan review öljy SM:ssä kivi yö tie länsi 🎩 passage the länsi länsi kivi yö review metsä data järvi ränni 👍🏽 pölkky note SM:ssä kuusi länsi ränni ääni yö öljy the plan 🎩 plan sauna yö ääni 👍🏽 passage the äiti passage passage ääni 🌲 review passage data tie länsi metsä model ääni äiti äiti sauna SM:ssä review review äiti note tie plan quote the äiti the tie pölkky öljy järvi länsi pölkky tie metsä passage review quote plan SM:ssä sauna yö plan plan koivu äiti model yö review kuusi model järvi ränni ränni järvi pölkky öljy metsä SM:ssä 🔥 note sauna ääni note plan tie ränni plan quote koivu plan passage 🔥 quote öljy quote data koivu 👍🏽 plan plan note ränni data kuusi koivu ränni note quote tie ääni järvi plan kivi 🌲 note note 🎩 passage yö öljy kivi metsä pölkky yö 🌲 kivi kuusi 🌲 äiti koivu tie länsi järvi metsä note tie 🌲 länsi SM:ssä passage koivu äiti järvi öljy länsi model äiti länsi data sauna the review SM:ssä data quote 👍🏽 kuusi note länsi model tie järvi ränni kuusi metsä 🔥 data länsi öljy review passage review pölkky sauna yö note koivu äiti tie tie länsi tie ränni passage pölkky yö äiti länsi öljy kuusi kuusi kuusi metsä 🚗 sauna järvi note the 🎩 review pölkky quote metsä länsi ränni kuusi sauna metsä quote model model äiti järvi kuusi pölkky ääni sauna quote note 🚗 model koivu järvi äiti öljy äiti ränni 🚗 kuusi koivu SM:ssä passage model data ränni quote note the tie kuusi tie model the 🌲 quote kivi SM:ssä ränni 🔥 🚗 öljy koivu review ränni äiti öljy the review ränni model öljy öljy model öljy plan ränni 🔥 tie review sauna plan kuusi tie the ääni koivu SM:ssä metsä äiti ränni koivu kuusi SM:ssä yö model metsä review metsä 🚗 kuusi länsi the tie SM:ssä äiti pölkky koivu data passage metsä review koivu öljy sauna model note äiti järvi kuusi pölkky j",
+  "pattern": "SM:ssä pölkky ränni ränni kivi sauna yö SM:ssä passage äiti SM:ssä sauna öljy SM:ssä kivi äiti öljy plan model kuusi note länsi plan the the kivi SM:ssä metsä koivu 🚗 järvi data 👍🏽 ränni kivi länsi sauna kivi ränni metsä data quote quote ääni metsä passage tie model sauna pölkky passage länsi kivi plan ränni äiti plan metsä SM:ssä 👍🏽 plan koivu model öljy länsi öljy metsä järvi the quote plan tie data passage järvi tie data kivi passage länsi quote passage kivi ☕ the metsä yö kuusi öljy data note model ränni review sauna koivu ääni öljy passage ääni SM:ssä äiti kivi quote the data kivi ränni järvi model metsä review koivu yö passage kivi sauna plan ääni yö äiti kivi passage öljy the metsä yö öljy pölkky passage länsi yö sauna quote model tie quote öljy kuusi quote model note öljy quote ränni plan ränni ääni pölkky quote model kuusi 🎩 länsi äiti ränni ääni passage tie kivi äiti ränni plan länsi plan plan note ränni quote kivi passage ränni yö data ränni äiti metsä model sauna plan note kivi passage ränni passage SM:ssä plan quote 👍🏽 kivi review tie kivi öljy kivi 🔥 sauna koivu review sauna yö SM:ssä metsä öljy 🎩 SM:ssä 👍🏽 koivu ränni öljy koivu kuusi the plan the data data plan quote note länsi pölkky ränni tie SM:ssä SM:ssä data äiti note järvi länsi 👍🏽 kivi järvi plan pölkky 🔥 quote model passage note yö quote metsä passage ☕ passage SM:ssä 🔥 note länsi tie koivu kivi tie data öljy passage sauna äiti plan metsä sauna ränni äiti yö model äiti note kuusi yö note äiti kuusi ääni öljy 🔥 kivi kivi quote tie koivu kuusi metsä SM:ssä the data the metsä kivi äiti plan koivu kuusi länsi the yö kivi koivu 🌲 yö yö kivi ääni sauna tie metsä kuusi äiti yö öljy ränni 👍🏽 ränni passage plan 👍🏽 pölkky kuusi öljy länsi kuusi kuusi öljy note ääni kuusi review tie the sauna 🔥 metsä plan järvi tie öljy länsi kivi model data data äiti sauna tie note koivu länsi koivu kuusi review länsi äiti metsä järvi ränni ☕ model 🎩 tie sauna model plan note plan ränni model note metsä the review 🎩 jä",
+  "maxErrors": 64,
+  "matches": [
+   {
+    "start": 2001,
+    "end": 4001,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 2000, 5 errors",
+  "text": "kivi järvi the yö yö passage sauna länsi länsi model sauna kuusi tie länsi tie kivi metsä SM:ssä the the review 🚗 koivu yö plan note järvi passage model metsä sauna plan quote plan länsi kivi review ääni länsi plan öljy ääni quote kuusi pölkky länsi plan öljy äiti quote passage kivi plan model ☕ plan metsä model note pölkky review kivi länsi koivu tie review kivi 🚗 äiti tie quote yö review data äiti 🎩 ääni note tie yö SM:ssä äiti ränni koivu passage ränni äiti passage metsä passage länsi länsi model yö quote sauna 🌲 pölkky ränni passage note note passage yö metsä sauna äiti plan note quote review passage ääni quote note kivi metsä model metsä quote äiti ääni öljy metsä länsi model yö länsi 🎩 the ränni quote järvi quote passage note länsi tie länsi järvi 👍🏽 ääni kivi ääni kivi länsi metsä pölkky data pölkky note plan passage koivu järvi yö sauna plan sauna data ränni 🌲 äiti 🚗 pölkky koivu SM:ssä ränni koivu äiti the kivi passage SM:ssä sauna quote länsi passage öljy metsä öljy kuusi ääni review model note öljy quote järvi tie ☕ yö ☕ pölkky data review tie äiti plan plan öljy äiti ääni koivu ääni kuusi öljy passage kuusi note 🎩 pölkky kivi yö kivi quote koivu ääni the järvi quote 🎩 pölkky ääni passage yö passage 🚗 passage länsi review koivu sauna sauna plan tie SM:ssä SM:ssä tie data järvi note data ränni öljy data 🎩 quote 👍🏽 data model ääni note pölkky koivu note the the yö järvi note kuusi öljy SM:ssä kivi äiti 🎩 kivi plan yö pölkky quote the öljy kivi sauna ääni model sauna ääni SM:ssä koivu SM:ssä review tie quote plan pölkky koivu data 🎩 kuusi passage yö ☕ länsi note järvi model öljy öljy länsi SM:ssä yö koivu pölkky kivi quote passage sauna data länsi the the yö the 🎩 note plan the tie ränni tie yö järvi kivi passage metsä kuusi model review review järvi review review ääni note the länsi öljy koivu kuusi plan plan model kivi 🌲 kuusi SM:ssä pölkky ränni SM:ssä quote review ääni öljy review tie länsi 🌲 SM:ssä öljy 🌲 quote kuusi metsä ääni SM:ssä 🔥 model ääni 🚗 not SM:ssä pölkky ränni ränni kivi sauna yö SM:ssä passage äiti SM:ssä sauna xljy SM:ssä kivi äiti öljy plan model kuusi note länsi plan the the kivi SM:ssä metsä koivu 🚗 järvi data 👍🏽 ränni kivi länsi sauna kivi ränni metsä data quote quote ääni metsä passage tiexmodel sauna pölkky passage länsi kivi plan ränni äiti plan mets SM:ssä 👍🏽 plan koivu model öljy länsi öljy metsä järvi the quote plan tie data passage järvi tie data kivi passage länsi quote passage kivi ☕ the metsä yö kuusi öljy data note model ränni review sauna koivu ääni öljy passage ääni SM:ssä äiti kivi quote the data kivi ränni järvi model metsä review koivu yö passage kivi sauna plan ääni yö äiti kivi passage öljy the metsä yö öljy pölkky passage länsi yö sauna quote model tie quote öljy kuusi quote model note öljy quote ränni plan ränni ääni pölkky quote model kuusi 🎩 länsi äiti ränni ääni passage tie kivi äiti ränni plan länsi plan plan note ränni quote kivi passage ränni yö data ränni äiti metsä model sauna plan note kivi passage ränni passage SM:ssä plan quote 👍🏽 kivi review tie kivi öljy kivi 🔥 sauna koivu review sauna yö SM:ssä metsä öljy 🎩 SM:ssä 👍🏽 koivu ränni öljy koivu kuusi the plan the data data plan quote note länsi pölkky ränni tie SM:ssä SM:ssä data äiti note järvi länsi 👍🏽 kivi järvi plan pölkky 🔥 quote model passage note yö quote metsä passaqge ☕ passage SM:ssä 🔥 note länsi tie koivu kivi tie data öljy passage sauna äiti plan metsä sauna ränni äiti yö model äiti note kuusi yö noteq äiti kuusi ääni öljy 🔥 kivi kivi quote tie koivu kuusi metsä SM:ssä the data the metsä kivi äiti plan koivu kuusi länsi the yö kivi koivu 🌲 yö yö kivi ääni sauna tie metsä kuusi äiti yö öljy ränni 👍🏽 ränni passage plan 👍🏽 pölkky kuusi öljy länsi kuusi kuusi öljy note ääni kuusi review tie the sauna 🔥 metsä plan järvi tie öljy länsi kivi model data data äiti sauna tie note koivu länsi koivu kuusi review länsi äiti metsä järvi ränni ☕ model 🎩 tie sauna model plan note plan ränni model note metsä the review 🎩 jä passage plan öljy note metsä yö yö metsä SM:ssä koivu 👍🏽 tie quote kivi yö länsi järvi länsi the model ränni sauna ränni tie note tie passage passage quote passage ääni SM:ssä SM:ssä äiti sauna tie passage koivu ränni äiti passage tie review kuusi SM:ssä SM:ssä data yö 🔥 quote öljy kivi metsä 🔥 🔥 quote sauna 🚗 koivu metsä kivi plan öljy ☕ quote passage quote kivi länsi öljy the öljy quote ääni äiti ☕ data pölkky passage tie model pölkky plan passage äiti note note data the järvi sauna metsä model quote 👍🏽 kuusi länsi data 🎩 koivu kuusi ränni metsä ääni the äiti yö öljy 🎩 passage model öljy länsi koivu kuusi 🔥 quote tie metsä review kuusi öljy yö öljy järvi öljy länsi the ääni yö koivu 🌲 model tie äiti koivu ääni metsä kuusi äiti järvi ☕ sauna yö sauna äiti SM:ssä review model sauna model koivu model yö tie passage sauna pölkky ränni 🌲 sauna model note länsi länsi sauna koivu SM:ssä länsi länsi järvi ääni SM:ssä SM:ssä review ränni tie 🔥 model plan 👍🏽 metsä 🚗 SM:ssä data quote 👍🏽 SM:ssä yö metsä note kuusi quote ☕ yö öljy tie yö länsi kuusi kuusi kuusi järvi koivu kuusi model review 🔥 pölkky tie ääni passage 🎩 note tie yö yö SM:ssä passage länsi model data kivi kuusi kuusi data passage plan 🚗 tie SM:ssä järvi yö note koivu kivi öljy öljy 👍🏽 länsi note ränni länsi ääni äiti metsä äiti äiti äiti passage passage länsi quote sauna data the ränni 🎩 data passage ääni the ränni the review quote 🎩 note länsi SM:ssä note koivu yö ääni kivi data metsä the passage ränni sauna pölkky sauna review 👍🏽 pölkky review plan ääni ränni kuusi passage tie tie the 🎩 SM:ssä ☕ ☕ quote SM:ssä yö kuusi quote metsä järvi review plan 🌲 quote plan ränni 🚗 ääni ☕ kuusi ääni koivu 🚗 SM:ssä data järvi länsi järvi pölkky tie passage järvi öljy 👍🏽 kivi ääni äiti metsä model pölkky äiti ääni tie tie länsi note kivi länsi SM:ssä yö 🌲 äiti the review metsä review 👍🏽 kivi järvi the 🚗 SM:ssä SM:ssä äiti sauna äiti yö note passage järvi pölkky kivi koivu äiti passage passage äiti kivi SM:ssä öljy passage t",
+  "pattern": "SM:ssä pölkky ränni ränni kivi sauna yö SM:ssä passage äiti SM:ssä sauna öljy SM:ssä kivi äiti öljy plan model kuusi note länsi plan the the kivi SM:ssä metsä koivu 🚗 järvi data 👍🏽 ränni kivi länsi sauna kivi ränni metsä data quote quote ääni metsä passage tie model sauna pölkky passage länsi kivi plan ränni äiti plan metsä SM:ssä 👍🏽 plan koivu model öljy länsi öljy metsä järvi the quote plan tie data passage järvi tie data kivi passage länsi quote passage kivi ☕ the metsä yö kuusi öljy data note model ränni review sauna koivu ääni öljy passage ääni SM:ssä äiti kivi quote the data kivi ränni järvi model metsä review koivu yö passage kivi sauna plan ääni yö äiti kivi passage öljy the metsä yö öljy pölkky passage länsi yö sauna quote model tie quote öljy kuusi quote model note öljy quote ränni plan ränni ääni pölkky quote model kuusi 🎩 länsi äiti ränni ääni passage tie kivi äiti ränni plan länsi plan plan note ränni quote kivi passage ränni yö data ränni äiti metsä model sauna plan note kivi passage ränni passage SM:ssä plan quote 👍🏽 kivi review tie kivi öljy kivi 🔥 sauna koivu review sauna yö SM:ssä metsä öljy 🎩 SM:ssä 👍🏽 koivu ränni öljy koivu kuusi the plan the data data plan quote note länsi pölkky ränni tie SM:ssä SM:ssä data äiti note järvi länsi 👍🏽 kivi järvi plan pölkky 🔥 quote model passage note yö quote metsä passage ☕ passage SM:ssä 🔥 note länsi tie koivu kivi tie data öljy passage sauna äiti plan metsä sauna ränni äiti yö model äiti note kuusi yö note äiti kuusi ääni öljy 🔥 kivi kivi quote tie koivu kuusi metsä SM:ssä the data the metsä kivi äiti plan koivu kuusi länsi the yö kivi koivu 🌲 yö yö kivi ääni sauna tie metsä kuusi äiti yö öljy ränni 👍🏽 ränni passage plan 👍🏽 pölkky kuusi öljy länsi kuusi kuusi öljy note ääni kuusi review tie the sauna 🔥 metsä plan järvi tie öljy länsi kivi model data data äiti sauna tie note koivu länsi koivu kuusi review länsi äiti metsä järvi ränni ☕ model 🎩 tie sauna model plan note plan ränni model note metsä the review 🎩 jä",
+  "maxErrors": 64,
+  "matches": [
+   {
+    "start": 2001,
+    "end": 4002,
+    "errors": 5
+   }
+  ]
+ },
+ {
+  "name": "pattern of 2000, not there",
+  "text": "metsä data tie note sauna 🚗 ääni pölkky koivu passage pölkky quote metsä note SM:ssä plan data kivi äiti 🌲 model data ränni quote länsi yö the the yö sauna ääni metsä review the pölkky yö 👍🏽 🌲 the the ränni the kivi järvi pölkky pölkky sauna äiti yö 🔥 järvi data review öljy data sauna ränni äiti pölkky 🌲 sauna model model model öljy SM:ssä ränni kuusi metsä ääni review 👍🏽 tie tie ääni the ääni koivu ränni kivi metsä järvi metsä pölkky kivi passage note plan kivi kuusi sauna koivu ääni plan 🎩 quote länsi koivu tie 👍🏽 pölkky SM:ssä ☕ ääni ☕ länsi the pölkky tie review öljy kuusi sauna note metsä data kivi ääni 👍🏽 äiti review metsä ääni note tie yö plan öljy tie tie koivu äiti 🚗 the metsä ränni yö SM:ssä sauna review note pölkky järvi quote sauna metsä äiti data tie sauna kuusi kuusi 🚗 model model kivi kuusi tie review model ränni quote 👍🏽 the länsi järvi äiti kivi plan pölkky öljy ääni ääni 🚗 äiti metsä note kuusi yö note plan kuusi äiti review passage koivu tie review metsä tie quote koivu note the quote note öljy ääni model öljy järvi yö data SM:ssä länsi the yö 🔥 quote metsä the SM:ssä äiti quote quote pölkky data äiti SM:ssä äiti ränni data koivu data note quote SM:ssä öljy passage the metsä ränni plan äiti järvi kivi the yö review review koivu 🎩 🔥 model 🎩 plan äiti koivu passage kivi yö ☕ järvi 🔥 järvi kivi pölkky kuusi kivi ränni tie järvi quote data quote quote data koivu 👍🏽 data SM:ssä the ääni tie passage the model plan öljy 🚗 plan koivu kuusi äiti plan kuusi yö 🌲 ääni data kuusi model model the kivi pölkky the pölkky metsä ränni öljy kuusi passage SM:ssä ränni länsi model SM:ssä koivu 🎩 ränni SM:ssä kivi plan kuusi järvi note länsi note 🔥 data ääni äiti länsi data 🎩 data data ääni koivu sauna ääni järvi passage the metsä quote kivi SM:ssä model metsä 🔥 model kivi sauna SM:ssä järvi 🎩 järvi plan model SM:ssä SM:ssä passage tie SM:ssä yö quote data ränni sauna koivu länsi äiti review öljy tie yö quote länsi kuusi äiti SM:ssä plan kivi quote model the the sauna review tie ☕ koivu SM:ssä yö note model kuusi passage järvi SM:ssä quote note data quote 👍🏽 länsi SM:ssä sauna note model tie note länsi the 🌲 data äiti note tie 🚗 passage pölkky metsä kivi pölkky koivu järvi sauna 🎩 sauna ääni SM:ssä 🎩 metsä metsä sauna passage data yö plan model ränni pölkky SM:ssä kuusi ränni ääni model koivu länsi kivi öljy SM:ssä 🌲 model yö SM:ssä review ääni ääni quote ränni ränni kivi ääni metsä järvi ääni 👍🏽 ääni pölkky yö ääni the model quote data quote model the ränni sauna model järvi SM:ssä quote kuusi tie järvi ääni öljy ääni pölkky 👍🏽 pölkky ränni 🔥 model öljy ränni tie kivi sauna model tie tie öljy kivi kivi ränni sauna note data pölkky the 🚗 kuusi sauna ränni quote yö model passage passage plan pölkky passage järvi ääni review öljy koivu the länsi sauna note 🎩 kuusi model länsi ☕ passage pölkky yö äiti kuusi öljy data ääni länsi länsi kivi metsä äiti äiti plan metsä quote öljy kuusi länsi plan metsä passage kivi plan plan järvi koivu 👍🏽 SM:ssä model öljy koivu pölkky tie yö äiti SM:ssä 🎩 kuusi data model metsä koivu järvi review järvi data 🌲 the länsi note tie the model kivi yö ääni äiti SM:ssä quote plan äiti tie kuusi länsi review SM:ssä järvi the SM:ssä öljy model länsi yö öljy data kivi plan data the yö note sauna yö sauna tie sauna 🌲 note kivi plan sauna kuusi järvi koivu model ränni quote kuusi the ränni ääni yö kuusi sauna data metsä review kivi 🎩 pölkky pölkky länsi kivi 👍🏽 the länsi tie kivi plan data the 🔥 🚗 note model kivi pölkky pölkky järvi tie passage SM:ssä ränni sauna note quote data plan data ☕ ääni model sauna plan 🎩 äiti tie note the kuusi SM:ssä tie review quote länsi data öljy the kivi SM:ssä quote passage äiti model ränni öljy äiti quote data metsä pölkky SM:ssä metsä äiti pölkky quote järvi koivu data kuusi länsi sauna quote metsä data tie passage pölkky tie järvi note äiti yö data öljy 🔥 quote the quote sauna 🌲 plan 🔥 yö äiti sauna ränni tie järvi quote sauna järvi SM:ssä plan note äiti öljy model SM:ssä quot",
+  "pattern": "passage kuusi öljy plan the koivu data model SM:ssä data sauna quote ränni koivu pölkky ääni kuusi review länsi passage note sauna yö model koivu review passage kivi SM:ssä metsä passage 👍🏽 SM:ssä sauna passage model the plan tie kuusi plan passage ränni yö 🚗 kuusi 🌲 the äiti tie the plan ränni data tie ränni ääni review öljy ☕ äiti tie plan kivi model review the koivu ränni plan kuusi tie koivu sauna review metsä the the järvi äiti tie SM:ssä data 🌲 plan passage ränni pölkky ääni järvi 👍🏽 data kuusi data model the kuusi öljy review quote pölkky äiti plan passage plan pölkky SM:ssä tie kuusi kivi järvi review länsi plan pölkky metsä ääni 👍🏽 metsä passage kivi äiti kivi tie 🔥 🚗 metsä ränni kivi plan passage SM:ssä koivu äiti ränni review data SM:ssä pölkky koivu äiti pölkky the tie metsä tie kivi 🔥 the note kivi ääni ränni kuusi tie ränni äiti länsi ääni kuusi model the koivu kivi data model öljy quote note data koivu yö äiti järvi plan SM:ssä data kivi järvi 🎩 yö tie model tie the ääni the SM:ssä yö länsi koivu review SM:ssä yö 👍🏽 quote ränni ääni öljy passage data SM:ssä yö yö review länsi kuusi äiti öljy järvi metsä sauna koivu model ääni plan yö koivu 🎩 passage järvi review sauna review note pölkky länsi plan kuusi passage koivu sauna note länsi plan ränni öljy pölkky model pölkky data äiti model yö koivu quote plan note järvi länsi the 🌲 ☕ passage quote äiti quote data the review yö järvi äiti plan plan yö äiti äiti metsä tie 🌲 metsä koivu metsä plan yö quote the ääni passage plan pölkky data plan passage tie ränni 👍🏽 ränni model quote kivi äiti review model pölkky plan quote ränni järvi kivi quote ääni quote kuusi sauna öljy SM:ssä metsä ääni review the data länsi quote ääni ränni review länsi model tie ääni tie ääni model tie ☕ kuusi plan data länsi data 🎩 ääni model quote ränni yö kivi review 🎩 metsä äiti pölkky koivu kivi järvi ränni quote sauna kuusi länsi koivu yö öljy äiti kivi sauna data sauna koivu tie öljy öljy länsi model 🔥 sauna tie quote model SM:ss",
+  "maxErrors": 64,
+  "matches": []
+ },
+ {
+  "name": "pattern of 64, more errors than allowed",
+  "text": "öljy passage kuusi öljy sauna passage länsi ääni ääni model kuusi järvi sauna the öljy ääni passage passage kivi öljy 🔥 plan järvi data 🔥 data the öljy plan plan öljy sauna järvi koivu metsä plan ränni sauna ääni ääni tie model 🚗 äiti äiti ääni tie note plan passage pölkky plan kivi järvi the SM:ssä ääni moel äxy evieqw xovu y nqotxxmodyl🚗q SqqqM:ssä data suqqa p SM:ssä quote järvi kivi model kuusi sauna tie pölkky note SM:ssä the järvi kivi sauna kivi ränni järvi note passage koivu koivu SM:ssä pölkky the yö note järvi 🌲 öljy sauna model the yö ☕ the plan 🚗 note passage kivi metsä 🚗 äiti 🌲 koivu pölkky note the yö pölkky kuusi plan data SM:ssä plan pölkky n",
+  "pattern": "ääni model äiti review koivu yö note model 🚗 SM:ssä data sauna p",
+  "maxErrors": 16,
+  "matches": []
+ },
+ {
+  "name": "a long text, a short pattern",
+  "text": "SM:ssä kuusi koivu tie plan passage yö sauna note öljy järvi SM:ssä passage review ääni 👍🏽 pölkky äiti järvi plan 👍🏽 pölkky kivi passage 🎩 äiti SM:ssä quote kivi äiti koivu ääni passage plan 🌲 äiti tie data model pölkky 👍🏽 SM:ssä quote kuusi järvi SM:ssä the SM:ssä 🎩 data tie review koivu koivu äiti järvi koivu kuusi passage ääni kivi 👍🏽 quote SM:ssä pölkky note sauna the review järvi the ränni koivu koivu metsä plan pölkky quote länsi kuusi pölkky plan data ääni öljy ränni 🚗 pölkky plan järvi ääni pölkky passage model 🎩 koivu SM:ssä quote kuusi model pölkky the review the pölkky note kuusi äiti ränni järvi quote passage ränni 🔥 tie passage 🌲 tie järvi passage yö quote SM:ssä 👍🏽 metsä review SM:ssä ääni tie tie järvi the koivu länsi plan 🔥 ääni pölkky quote länsi länsi ränni note koivu pölkky äiti metsä quote SM:ssä 🚗 data öljy yö plan kivi öljy koivu sauna sauna tie SM:ssä pölkky quote koivu koivu länsi kuusi plan länsi koivu metsä passage plan metsä review SM:ssä kivi öljy metsä passage ääni ☕ review ääni kuusi model länsi kivi 👍🏽 pölkky review 🎩 review yö quote koivu öljy note äiti 🔥 note äiti kivi yö sauna note model the passage model sauna länsi data 👍🏽 kivi note koivu ränni quote länsi the koivu yö review kuusi koivu öljy länsi äiti 🌲 metsä ränni koivu tie passage SM:ssä äiti metsä yö länsi tie yö review 🚗 länsi äiti 🚗 ääni yö ☕ yö passage note the review metsä model 🔥 ääni SM:ssä quote passage länsi metsä note ääni data review data review pölkky passage SM:ssä äiti quote koivu yö kivi yö kivi review koivu review tie passage kivi ränni 👍🏽 öljy tie metsä kuusi model koivu ränni sauna järvi plan ränni kuusi the metsä quote tie länsi sauna the ääni plan passage tie review passage järvi sauna yö plan sauna ränni sauna data metsä note 🌲 model öljy model data 🌲 järvi ääni kivi äiti 👍🏽 ränni quote metsä äiti model metsä länsi 👍🏽 model quote the metsä kivi järvi yö öljy data länsi plan sauna quote äiti ☕ metsä kivi quote kivi passage model review SM:ssä 🌲 the tie koivu kuusi koivu kivi kuusi note pölkky ääni ränni quote koivu kivi pölkky kivi model passage pölkky tie 👍🏽 tie 🚗 the passage länsi äiti äiti koivu öljy review kivi järvi koivu kivi koivu äiti metsä note koivu 🎩 länsi note the model passage plan quote metsä model passage järvi 🌲 kivi note länsi tie tie tie note kuusi länsi sauna metsä äiti metsä koivu ränni kivi 🚗 note SM:ssä passage sauna the yö järvi äiti kuusi ☕ SM:ssä model the tie kuusi kivi sauna ränni sauna pölkky model järvi review länsi yö passage öljy tie öljy kuusi plan ränni tie plan 🚗 the tie kuusi ränni data model sauna sauna koivu järvi äiti plan passage metsä kivi quote passage data 👍🏽 äiti data 🎩 model järvi model yö koivu äiti ääni pölkky 🔥 sauna tie ränni data pölkky data data kivi äiti kivi plan 🎩 ääni yö quote ränni review SM:ssä ääni review SM:ssä äiti pölkky model koivu sauna länsi järvi metsä metsä quote model kivi länsi ☕ järvi kivi sauna model yö note ränni quote note data tie äiti review öljy quote pölkky model passage länsi sauna sauna the ränni länsi kuusi länsi kuusi model järvi tie SM:ssä järvi öljy passage model tie öljy äiti plan the note SM:ssä äiti 👍🏽 ränni ränni kivi the model metsä yö kivi passage järvi ränni sauna metsä yö äiti model länsi SM:ssä data koivu kivi model passage äiti länsi 🎩 🎩 kuusi järvi model ääni metsä quote note the 🎩 model metsä review kivi yö quote SM:ssä ränni ☕ tie yö äiti SM:ssä järvi data öljy ränni 👍🏽 ääni review sauna tie the länsi quote 🚗 passage äiti pölkky kivi metsä ränni tie pölkky review pölkky äiti kuusi ääni pölkky sauna plan äiti metsä äiti quote äiti kivi passage järvi model äiti review länsi the quote SM:ssä SM:ssä sauna äiti öljy kuusi koivu quote äiti quote passage quote passage quote ääni 🌲 ääni data data note äiti model kivi kivi järvi model model note note quote 🎩 the tie review tie SM:ssä model pölkky länsi model kuusi tie yö kuusi model yö ääni 🌲 äiti sauna yö järvi plan review the SM:ssä pölkky järvi länsi öljy metsä tie note 👍🏽 metsä koivu plan quote länsi SM:ssä länsi kuusi äiti yö model pölkky 🎩 plan pölkky yö plan kuusi kivi the the passage pölkky pölkky kuusi äiti 🌲 koivu plan ränni 🔥 note 🔥 sauna data 🎩 äiti kivi yö ränni 🎩 tie öljy passage SM:ssä data model note note yö yö kuusi länsi kuusi quote review kuusi review kuusi the öljy ääni passage ränni ränni pölkky kuusi model tie 🔥 järvi data koivu SM:ssä passage öljy data metsä öljy the kivi tie passage pölkky sauna öljy review pölkky yö quote note ränni järvi tie kivi kivi model ääni note ääni quote koivu model SM:ssä pölkky öljy koivu pölkky passage länsi pölkky sauna the järvi sauna data öljy äiti 🔥 👍🏽 koivu metsä 🎩 koivu the metsä järvi järvi öljy yö tie metsä metsä the 🌲 SM:ssä pölkky plan quote metsä metsä tie the länsi 👍🏽 järvi tie data 🚗 länsi kivi review tie tie 🎩 🚗 pölkky pölkky data kuusi järvi ääni review ääni note yö kivi tie öljy 👍🏽 järvi länsi data plan pölkky yö länsi ☕ äiti note review model SM:ssä ääni review ääni data passage pölkky koivu plan",
+  "pattern": "SM:ssä",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 0,
+    "end": 6,
+    "errors": 0
+   },
+   {
+    "start": 61,
+    "end": 67,
+    "errors": 0
+   },
+   {
+    "start": 144,
+    "end": 150,
+    "errors": 0
+   },
+   {
+    "start": 223,
+    "end": 229,
+    "errors": 0
+   },
+   {
+    "start": 248,
+    "end": 254,
+    "errors": 0
+   },
+   {
+    "start": 259,
+    "end": 265,
+    "errors": 0
+   },
+   {
+    "start": 346,
+    "end": 352,
+    "errors": 0
+   },
+   {
+    "start": 533,
+    "end": 539,
+    "errors": 0
+   },
+   {
+    "start": 678,
+    "end": 684,
+    "errors": 0
+   },
+   {
+    "start": 701,
+    "end": 707,
+    "errors": 0
+   },
+   {
+    "start": 821,
+    "end": 827,
+    "errors": 0
+   },
+   {
+    "start": 880,
+    "end": 886,
+    "errors": 0
+   },
+   {
+    "start": 973,
+    "end": 979,
+    "errors": 0
+   },
+   {
+    "start": 1291,
+    "end": 1297,
+    "errors": 0
+   },
+   {
+    "start": 1403,
+    "end": 1409,
+    "errors": 0
+   },
+   {
+    "start": 1485,
+    "end": 1491,
+    "errors": 0
+   },
+   {
+    "start": 1979,
+    "end": 1985,
+    "errors": 0
+   },
+   {
+    "start": 2369,
+    "end": 2375,
+    "errors": 0
+   },
+   {
+    "start": 2416,
+    "end": 2422,
+    "errors": 0
+   },
+   {
+    "start": 2802,
+    "end": 2808,
+    "errors": 0
+   },
+   {
+    "start": 2821,
+    "end": 2827,
+    "errors": 0
+   },
+   {
+    "start": 3076,
+    "end": 3082,
+    "errors": 0
+   },
+   {
+    "start": 3136,
+    "end": 3142,
+    "errors": 0
+   },
+   {
+    "start": 3244,
+    "end": 3250,
+    "errors": 0
+   },
+   {
+    "start": 3375,
+    "end": 3381,
+    "errors": 0
+   },
+   {
+    "start": 3402,
+    "end": 3408,
+    "errors": 0
+   },
+   {
+    "start": 3650,
+    "end": 3656,
+    "errors": 0
+   },
+   {
+    "start": 3657,
+    "end": 3663,
+    "errors": 0
+   },
+   {
+    "start": 3840,
+    "end": 3846,
+    "errors": 0
+   },
+   {
+    "start": 3943,
+    "end": 3949,
+    "errors": 0
+   },
+   {
+    "start": 4021,
+    "end": 4027,
+    "errors": 0
+   },
+   {
+    "start": 4214,
+    "end": 4220,
+    "errors": 0
+   },
+   {
+    "start": 4374,
+    "end": 4380,
+    "errors": 0
+   },
+   {
+    "start": 4542,
+    "end": 4548,
+    "errors": 0
+   },
+   {
+    "start": 4709,
+    "end": 4715,
+    "errors": 0
+   },
+   {
+    "start": 4946,
+    "end": 4952,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "name": "pattern of 33 across a block edge",
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxabcdefghijklmnopqrstuvwxyzABCDEFGyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+  "pattern": "abcdefghijklmnopqrstuvwxyzABCDEFX",
+  "maxErrors": 1,
+  "matches": [
+   {
+    "start": 40,
+    "end": 72,
+    "errors": 1
+   },
+   {
+    "start": 40,
+    "end": 73,
+    "errors": 1
+   }
+  ]
+ }
+]

@@ -1,0 +1,534 @@
+/* The site in the review page's own look: its fonts, its greys and its blue (page/src/app.css, HeroUI's default theme,
+   whose oklch values these are in sRGB), its headings, buttons, fields and corners. */
+
+:root {
+  --sl-font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* HeroUI's accent, and what stands on it */
+  --spiffa-accent: #0485f7;
+  --spiffa-accent-soft: rgb(4 133 247 / 0.15);
+  --spiffa-on-accent: #fcfcfc;
+  --sl-color-accent: var(--spiffa-accent);
+  /* a heading's sizes, tight and semibold as the page's */
+  --sl-text-h1: 2.25rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.125rem;
+}
+
+/* the dark theme, Starlight's default: its "black" is the page's canvas, and the greys go from its text to its cards */
+:root {
+  --sl-color-white: #fcfcfc;
+  --sl-color-gray-1: #ececee;
+  --sl-color-gray-2: #d4d4d8;
+  --sl-color-gray-3: #9f9fa9;
+  --sl-color-gray-4: #71717a;
+  --sl-color-gray-5: #28282c;
+  --sl-color-gray-6: #18181b;
+  --sl-color-black: #060607;
+  --sl-color-accent-low: #0b2a48;
+  --sl-color-accent-high: #61acfa;
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-hairline: #212124;
+  --spiffa-surface: #18181b;
+  --spiffa-default: #27272a;
+  /* the chosen tab, its shadow, and the edge of a number that is not chosen */
+  --spiffa-segment: #46464c;
+  --spiffa-segment-shadow: none;
+  --spiffa-outline: #54545b;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: #18181b;
+  --sl-color-gray-1: #27272a;
+  --sl-color-gray-2: #3f3f46;
+  --sl-color-gray-3: #66666f;
+  --sl-color-gray-4: #a1a1aa;
+  --sl-color-gray-5: #dedee0;
+  --sl-color-gray-6: #ebebec;
+  --sl-color-gray-7: #f5f5f5;
+  --sl-color-black: #f5f5f5;
+  --sl-color-accent-low: #d5e9fe;
+  --sl-color-accent-high: #0b4f91;
+  --sl-color-text-accent: #0a5fb0;
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-hairline: #e4e4e7;
+  --spiffa-surface: #ffffff;
+  --spiffa-default: #ebebec;
+  --spiffa-segment: #ffffff;
+  --spiffa-segment-shadow: 0 2px 4px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.06);
+  --spiffa-outline: #c9c9cf;
+}
+
+:is(h1, h2, h3, h4) {
+  letter-spacing: -0.025em;
+}
+
+/* the top bar is the canvas, with no line under it, and the search a field as the page's are */
+header.header {
+  border-bottom: 0;
+}
+site-search > button {
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--spiffa-surface);
+}
+
+/* the page the reader is on, in the menu, as the page's own side panel shows it */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:is(:hover, :focus) {
+  font-weight: 500;
+  color: var(--sl-color-white);
+  background: var(--spiffa-default);
+  border-radius: 0.75rem;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.375rem;
+  background: var(--spiffa-default);
+}
+
+/* HeroUI's buttons: the main one in the accent, the other in the default grey with its words in the accent */
+.sl-link-button.primary,
+.sl-link-button.primary:hover {
+  border-color: transparent;
+  background: var(--spiffa-accent);
+  color: var(--spiffa-on-accent);
+}
+.sl-link-button.secondary,
+.sl-link-button.secondary:hover {
+  border-color: transparent;
+  background: var(--spiffa-default);
+  color: var(--sl-color-text-accent);
+}
+.hero .sl-link-button {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* a themed picture of the repo's Markdown (a <picture> with a dark source) is two images, one per theme, and follows
+   the site's theme toggle */
+:root[data-theme="light"] .dark-only,
+:root:not([data-theme="light"]) .light-only {
+  display: none;
+}
+
+/* a clip or a screenshot that was also taken on a phone's screen: the wide one where the page has room for it, else the
+   phone's (lib/clips.mjs has the same width) */
+@media (min-width: 50rem) {
+  .narrow-only {
+    display: none;
+  }
+}
+@media not all and (min-width: 50rem) {
+  .wide-only {
+    display: none;
+  }
+}
+
+/* screenshots: as wide as their column, with an edge, since most are as dark or as light as the page */
+.still img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 1.5rem;
+}
+.still {
+  line-height: 0;
+}
+.still img.narrow-only {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.still a {
+  text-align: center;
+}
+
+/* a demo clip (lib/clips.mjs): the bar of its steps over its film, in one frame */
+.demo {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.sl-markdown-content .demo {
+  margin-block: 1.25rem 2rem;
+}
+.clip {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 1.5rem;
+  background: var(--sl-color-black);
+}
+@media not all and (min-width: 50rem) {
+  .demo:has(.narrow-only) {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+}
+
+/* The steps are the review page's tabs: a grey bar, the chosen one raised, its number in the accent. Where the frame has
+   no room for all their words, as on a phone, the bar keeps their numbers, and the words of the step that is told stand
+   over it. The bar's size never depends on which step that is. */
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--sl-color-hairline);
+  line-height: 1.25;
+}
+.bar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sl-color-gray-3);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+/* a finger leaves no hover behind */
+@media (hover: hover) {
+  .bar button:hover {
+    color: var(--sl-color-white);
+  }
+}
+.bar button:focus-visible {
+  outline: 2px solid var(--spiffa-accent);
+  outline-offset: 2px;
+}
+.bar .num {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--spiffa-outline);
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: inherit;
+}
+.bar :is([aria-current], .told) .num {
+  border-color: transparent;
+  background: var(--spiffa-accent);
+  color: var(--spiffa-on-accent);
+}
+.told {
+  grid-column: 1 / -1;
+  display: grid;
+  margin: 0;
+  padding: 0.25rem;
+  border-radius: 1.625rem;
+  background: var(--spiffa-default);
+  color: var(--sl-color-white);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+/* one over the other, so the tallest keeps the room of all */
+.told > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem 0 0.5rem;
+  border-radius: 1.375rem;
+}
+.told > .on {
+  visibility: visible;
+  background: var(--spiffa-segment);
+  box-shadow: var(--spiffa-segment-shadow);
+}
+.bar .toggle {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--spiffa-default);
+  color: var(--sl-color-white);
+}
+.toggle svg {
+  width: 1rem;
+  height: 1rem;
+}
+.clip[data-state="playing"] .play,
+.clip:not([data-state="playing"]) .pause {
+  display: none;
+}
+.steps {
+  display: flex;
+  margin: 0;
+  padding: 0.25rem;
+  border-radius: 1.625rem;
+  background: var(--spiffa-default);
+  list-style: none;
+}
+.steps li {
+  flex: 1;
+}
+.steps button {
+  width: 100%;
+  height: 2.75rem;
+  border-radius: 1.375rem;
+}
+.steps [aria-current] {
+  background: var(--spiffa-segment);
+  box-shadow: var(--spiffa-segment-shadow);
+  color: var(--sl-color-white);
+}
+.words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* one row: play, the words, the numbers */
+@container (min-width: 36rem) {
+  .bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .told {
+    grid-area: 1 / 2;
+  }
+  .steps button {
+    width: 3.5rem;
+  }
+}
+/* all the words: what stands over a page 1440 px wide, drawn as small as the film's own page is in this frame */
+@container (min-width: 66rem) {
+  .bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.75em 0;
+    font-size: clamp(0.75rem, 1.1111cqw, 1rem);
+  }
+  .told {
+    display: none;
+  }
+  .bar .toggle {
+    width: 2.75em;
+    height: 2.75em;
+    margin-block: 0.25em;
+  }
+  .toggle svg {
+    width: 0.9375em;
+    height: 0.9375em;
+  }
+  .steps {
+    padding: 0.25em;
+    border-radius: 1.625em;
+  }
+  .steps li {
+    flex: none;
+  }
+  .steps button {
+    width: auto;
+    height: 2.75em;
+    gap: 0.5625em;
+    padding: 0 0.9375em 0 0.4375em;
+    border-radius: 1.375em;
+  }
+  .bar .num {
+    width: 2em;
+    height: 2em;
+    font-size: 0.875em;
+  }
+  .words {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* the films, one shown: by the classes above until playback runs, then the one it says. The next one waits over it, not
+   yet seen, until it has its picture. */
+.films {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+/* :where, so that the classes above can hide one */
+:where(.clip video) {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.films[data-ready] video {
+  display: none;
+}
+.clip .films[data-ready] video:is(.on, .coming) {
+  display: block;
+}
+.films video.coming:not(.on) {
+  opacity: 0;
+}
+/* a clip that waits says that it can be played */
+.clip[data-state="waiting"] .films::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 0 16 16' fill='%23fcfcfc'%3E%3Cpath d='M14.642 6.285c1.294.777 1.294 2.653 0 3.43l-9.113 5.468c-1.333.8-3.028-.16-3.029-1.715V2.532C2.5.978 4.196.018 5.53.818z'/%3E%3C/svg%3E") center / 1.625rem no-repeat var(--spiffa-accent);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.25);
+}
+/* without scripts nothing would move the bar */
+:root:not(.scripted) :is(.bar, .films) {
+  display: none;
+}
+.clip noscript ol {
+  margin: 0;
+  padding: 1rem 1.25rem 1rem 2.5rem;
+  line-height: 1.75;
+}
+
+.transcript {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+.transcript summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.transcript pre {
+  margin: 0.75rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--spiffa-surface);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.transcript span {
+  display: block;
+}
+.transcript .command {
+  color: var(--sl-color-white);
+}
+.transcript .command:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+/* a page with a clip has no table of contents: the clip and the pictures take that room, so their text can be read,
+   and commands stay on one line, while the text keeps its measure. The landing too. */
+:root[data-has-sidebar]:not([data-has-toc]) {
+  --sl-content-width: 67.5rem;
+}
+:root:not([data-has-toc]) .sl-markdown-content > :is(p, ul, ol, details) {
+  max-width: 45rem;
+}
+
+/* the landing has no menu beside it, so its clip can be wider still */
+:root[data-has-hero] {
+  --sl-content-width: 75rem;
+}
+
+/* the landing's table on a screen too narrow for its columns: each row a block, the cells under the names of their
+   columns (lib/links.mjs puts them in) */
+.cell-label {
+  display: none;
+}
+@media not all and (min-width: 40rem) {
+  table:has(.cell-label) {
+    thead {
+      display: none;
+    }
+    &,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+    tr {
+      padding-block: 1rem;
+      border-top: 1px solid var(--sl-color-gray-5);
+    }
+    td {
+      padding: 0;
+      border: 0;
+    }
+    td:first-child {
+      font-size: var(--sl-text-lg);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+    td + td {
+      margin-top: 0.5rem;
+    }
+    .cell-label {
+      display: block;
+      font-size: var(--sl-text-xs);
+      color: var(--sl-color-gray-3);
+    }
+  }
+}
+
+/* the landing's hero: what Spiffa is, in words across the page, then the clip in all its width */
+.hero {
+  grid-template-columns: 100%;
+  gap: 1.75rem;
+  padding-block: clamp(0.5rem, 1.5vw, 1.25rem) 2rem;
+}
+.hero .hero-html {
+  order: 2;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.hero .stack {
+  text-align: start;
+  gap: 1.5rem;
+}
+.hero .copy {
+  align-items: flex-start;
+}
+.hero .actions {
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+.hero h1 {
+  max-width: none;
+  font-size: clamp(1.875rem, 1.45rem + 1.9vw, 3rem);
+  line-height: 1.1;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.hero .tagline {
+  max-width: 44rem;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--sl-color-gray-3);
+  text-wrap: pretty;
+}
+/* with room, the buttons stand beside the words rather than under them, so more of the clip is on the first screen */
+@media (min-width: 64rem) {
+  .hero .stack {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .hero .actions {
+    flex-wrap: nowrap;
+  }
+}

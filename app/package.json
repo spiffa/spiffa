@@ -1,0 +1,17 @@
+{
+  "name": "spiffa-app",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Timo Korkalainen <timo@timokorkalainen.net>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/spiffa/spiffa.git"
+  },
+  "homepage": "https://spiffa.github.io/",
+  "devDependencies": {
+    "sharp": "0.35.5"
+  },
+  "scripts": {
+    "icons": "node tools/tray-icons.mjs && node tools/app-icons.mjs"
+  }
+}
