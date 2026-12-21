@@ -18,7 +18,8 @@ import (
 func ps(args ...string) (string, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "ps", args...)
+	// by its path: a service's PATH, or one a user narrowed, may lack its folder
+	cmd := exec.CommandContext(ctx, "/bin/ps", args...)
 	cmd.Env = append(os.Environ(), "LC_ALL=en_US.UTF-8")
 	out, err := cmd.Output()
 	return string(out), err

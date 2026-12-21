@@ -995,6 +995,15 @@ type unit struct {
 
 // withUnit puts spiffa install's unit in a home folder of the test's, for the
 // server of e, whose home moves there, and in e.bin a systemctl that knows it.
+// systemdOnly skips a test of the systemd unit that spiffa install writes,
+// which it does on Linux alone.
+func systemdOnly(t *testing.T) {
+	t.Helper()
+	if runtime.GOOS != "linux" {
+		t.Skip("spiffa install writes a systemd unit on Linux alone")
+	}
+}
+
 func (e *env) withUnit() *unit {
 	e.t.Helper()
 	testenv.SkipOnWindows(e.t, "fakes systemctl with a POSIX shell script")

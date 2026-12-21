@@ -457,7 +457,7 @@ func TestNotARepositoryInAnyLanguage(t *testing.T) {
 	outside := t.TempDir()
 	// the fake speaks German in this environment
 	out, _ := exec.Command("git", "-C", outside, "rev-parse", "--show-toplevel").CombinedOutput()
-	if !strings.Contains(string(out), "kein Git-Repository") {
+	if !strings.Contains(strings.ToLower(string(out)), "kein git-repository") {
 		t.Fatalf("the German git says %q", out)
 	}
 	_, err := git.Toplevel(t.Context(), outside)

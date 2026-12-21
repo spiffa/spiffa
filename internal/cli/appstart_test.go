@@ -15,7 +15,6 @@ import (
 	"github.com/spiffa/spiffa/internal/filelock"
 	"github.com/spiffa/spiffa/internal/hostos"
 	"github.com/spiffa/spiffa/internal/proc"
-	"github.com/spiffa/spiffa/internal/testenv"
 )
 
 // crash ends the server as a crash does.
@@ -200,7 +199,7 @@ func TestTheAppGoesWhereTheServerIs(t *testing.T) {
 // The app sets its own Spiffa up, as it does again once it is updated: the one
 // of the session's service, where the standard home has none.
 func TestTheAppInstallsItsOwnSpiffa(t *testing.T) {
-	testenv.SkipOnWindows(t, "it has no service of Spiffa's, and install would write this user's own PATH")
+	systemdOnly(t)
 	t.Parallel()
 	e := newEnv(t)
 	home := t.TempDir()

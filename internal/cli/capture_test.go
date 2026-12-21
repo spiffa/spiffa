@@ -590,15 +590,22 @@ func TestCaptureCDPLeavesBrowser(t *testing.T) {
 	if err := devtools(port, "version", &version); err != nil {
 		t.Fatalf("the shell no longer answers /json/version: %v", err)
 	}
-	var targets []struct{ Type, URL string }
-	if err := devtools(port, "list", &targets); err != nil {
-		t.Fatal(err)
-	}
-	for _, target := range targets {
-		if target.URL != "about:blank" {
-			t.Errorf("the shell still holds the capture's %s %s", target.Type, target.URL)
+	// the browser lets go of the page's service worker a moment after the
+	// capture's context closed, and on a busy machine many
+	var left []string
+	derivetest.Eventually(t, "the shell to let go of the capture's targets", func() bool {
+		var targets []struct{ Type, URL string }
+		if err := devtools(port, "list", &targets); err != nil {
+			t.Fatal(err)
 		}
-	}
+		left = left[:0]
+		for _, target := range targets {
+			if target.URL != "about:blank" {
+				left = append(left, target.Type+" "+target.URL)
+			}
+		}
+		return len(left) == 0
+	})
 }
 
 // spiffa capture --cdp at an address no browser answers fails at once,

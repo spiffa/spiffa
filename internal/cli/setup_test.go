@@ -327,6 +327,7 @@ func TestInstallStartsTheServerAgainOnce(t *testing.T) {
 		"a download too":       {downloads: true, want: []string{"--user daemon-reload", "--user enable --now spiffa.service", "--user restart spiffa.service", "--user restart spiffa.service"}},
 	} {
 		t.Run(what, func(t *testing.T) {
+			systemdOnly(t)
 			u := newEnv(t).withUnit()
 			w := *u
 			w.env = u.withTools(installs).with("XDG_CONFIG_HOME=", "SPIFFA_REMOTE=off")
@@ -384,12 +385,15 @@ func TestInstallRunsTheProgramThatIsThere(t *testing.T) {
 			var u *unit
 			args := []string{"install", "--no-windows", "--agents", "none", "--owner"}
 			if service {
+				systemdOnly(t)
 				u = e.withUnit()
 				if err := errors.Join(os.Remove(u.program), os.Symlink(program, u.program)); err != nil {
 					t.Fatal(err)
 				}
 				e = u.env
 			} else {
+				// install writes in the home folder
+				e = e.with("HOME=" + t.TempDir())
 				args = append(args, "--no-service")
 			}
 			e = e.withTools(installs).with("XDG_CONFIG_HOME=", "SPIFFA_REMOTE=off")
