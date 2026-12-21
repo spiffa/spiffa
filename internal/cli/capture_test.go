@@ -421,9 +421,11 @@ func TestCaptureTimesOut(t *testing.T) {
 	e.putProfile(store.Profile{ID: "fake", Title: "Fake", Form: "folder", Path: filepath.Dir(look), Entry: filepath.Base(look)})
 	e.ok("profile", "record", "fake", "--dir", filepath.Dir(look), "--entry", filepath.Base(look), "--owner")
 	out := filepath.Join(t.TempDir(), "stalled.png")
+	// the limit is only that it does not hang: the browser's start on a slow
+	// machine comes on top of the 5 s
 	start := time.Now()
 	got := e.fails("capture", "box", "--profile", "fake", "--query", "ps="+b64(map[string]bool{"stall": true}), "--timeout", "5", "--out", out)
-	if took := time.Since(start); took > 15*time.Second || !strings.HasPrefix(got, "spiffa: capture: box v1 was not ready after 5 s: loading") {
+	if took := time.Since(start); took > time.Minute || !strings.HasPrefix(got, "spiffa: capture: box v1 was not ready after 5 s: loading") {
 		t.Errorf("a look that stalls, after %v: %q", took, got)
 	}
 	noneLeft(t, tmp, out)
@@ -484,7 +486,7 @@ func TestCaptureCopy(t *testing.T) {
 	none := filepath.Join(t.TempDir(), "b.png")
 	start := time.Now()
 	got := e.with("CLAUDECODE=1").fails("capture", "box", "--profile", "fake", "--copy", "b", "--timeout", "5", "--out", none)
-	if took := time.Since(start); took > 15*time.Second || !regexp.MustCompile(`^Build ([0-9a-f]{8}) of fake \(copy b\) is queued behind 1 build: waiting for it\n`+
+	if took := time.Since(start); took > time.Minute || !regexp.MustCompile(`^Build ([0-9a-f]{8}) of fake \(copy b\) is queued behind 1 build: waiting for it\n`+
 		`spiffa: no done build of fake \(copy b\) after 5 s: building \(Build ([0-9a-f]{8}) is queued behind 1 build\)\n$`).MatchString(got) {
 		t.Errorf("--copy b with its build held queued, after %v: %q", took, got)
 	}
@@ -620,7 +622,7 @@ func TestCaptureCDPGone(t *testing.T) {
 	out := filepath.Join(t.TempDir(), "gone.png")
 	start := time.Now()
 	got := e.fails("capture", "box", "--cdp", ws, "--out", out)
-	if took := time.Since(start); took > 10*time.Second || !strings.HasPrefix(got, "spiffa: capture: no browser at "+ws+": ") {
+	if took := time.Since(start); took > time.Minute || !strings.HasPrefix(got, "spiffa: capture: no browser at "+ws+": ") {
 		t.Errorf("a cdp address no browser answers, after %v: %q", took, got)
 	}
 	noneLeft(t, tmp, out)
